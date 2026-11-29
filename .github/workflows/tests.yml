@@ -18,6 +18,27 @@ jobs:
       - name: Run swift-format
         run: swift format lint --configuration .swift-format --recursive --strict Sources Tests
 
+  # Catches Package.swift gaining an external dependency (via `.package(`)
+  # without README's "dependency-free" pitch being updated to match --
+  # a static consistency check on the current state of both files, not a
+  # diff against the base branch, so it stays correct however the
+  # dependency is later removed again.
+  dependency-free-check:
+    name: Check dependency-free claim stays in sync
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Fail if Package.swift declares a dependency while README still claims dependency-free
+        run: |
+          set -euo pipefail
+          if grep -q '\.package(' Package.swift && grep -q 'dependency-free' README.md; then
+            echo "::error::Package.swift now declares an external dependency (.package(...)), but README.md still uses the 'dependency-free' framing. Update README's pitch as part of this PR, or remove the new dependency."
+            exit 1
+          fi
+
   # Catches a string added in English (or any language) without a
   # matching translation somewhere else -- e.g. a new placeholder string
   # that only got an English entry before merge. "Configured languages"

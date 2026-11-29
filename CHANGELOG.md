@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.113.0]
+
+- Add a lightweight CI check (`dependency-free-check`) that fails if `Package.swift` declares an external dependency (`.package(`) while README still uses the "dependency-free" framing — a static consistency check on both files' current state, not a diff against the PR's base branch. CI-only; no source changes.
+
 ## [1.112.0]
 
 - Add a CI job (`test-tsan`) running the full test suite with Thread Sanitizer enabled, to catch a data race the Swift 6 compiler's static isolation checks can't see — relevant around a `nonisolated(unsafe)` property like `ScreenState`'s `currentTask` or `ScreenStateView`'s `state`. `continue-on-error`, like `test-xcode-beta`/`build-visionos` started out; ran clean locally before adding. CI-only; no source changes.
