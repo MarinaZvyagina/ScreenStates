@@ -48,6 +48,8 @@ Every default placeholder exposes a stable `accessibilityIdentifier`, independen
 | `screenStates.error.retryButton` | The Retry button, when `onRetry` is given |
 | `screenStates.error.secondaryActionButton` | The secondary action button, when `secondaryAction` is given |
 
+These identifiers never leak into what VoiceOver actually speaks — `accessibilityIdentifier` and `accessibilityLabel` are deliberately separate on every default placeholder and button, confirmed by a regression test on the UIKit side (the SwiftUI side has no equivalent unit-testable accessibility tree in this package's test target, so it's covered by code review instead).
+
 ## See Also
 
 - ``ScreenState``

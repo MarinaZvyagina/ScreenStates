@@ -429,7 +429,11 @@ public final class ScreenStateDefaultErrorUIView: UIView {
     /// collection change through.
     let stack = UIStackView()
     private let textStack = UIStackView()
-    private let retryButton = UIButton(configuration: .borderedTinted())
+    /// Internal (not `private`) so `@testable import` tests can verify its
+    /// `accessibilityIdentifier`/`accessibilityLabel` stay distinct — this
+    /// module's test target has no live window/scene to drive a real tap
+    /// through, so there was previously no need to reach it directly.
+    let retryButton = UIButton(configuration: .borderedTinted())
     /// Internal (not `private`) so `@testable import` tests can verify its
     /// visibility/title and simulate a tap — this module's test target
     /// has no live window/scene to drive real touch events through.

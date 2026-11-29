@@ -174,6 +174,22 @@ struct PlaceholderVisualTests {
         #expect(view.titleLabel.accessibilityTraits.contains(.header))
     }
 
+    @Test("accessibilityIdentifier values never leak into what VoiceOver actually speaks")
+    func accessibilityIdentifierNeverLeaksIntoLabel() {
+        let elements: [UIView] = [
+            ScreenStateDefaultLoadingUIView(),
+            ScreenStateDefaultEmptyUIView(),
+            ScreenStateDefaultErrorUIView(error: SampleError()),
+            ScreenStateDefaultErrorUIView(error: SampleError(), onRetry: {}).retryButton,
+            ScreenStateDefaultErrorUIView(error: SampleError(), secondaryAction: ("Go Back", {})).secondaryActionButton,
+        ]
+        for element in elements {
+            guard let identifier = element.accessibilityIdentifier, let label = element.accessibilityLabel else { continue }
+            #expect(label != identifier)
+            #expect(!label.contains(identifier))
+        }
+    }
+
     @Test("ScreenStateDefaultEmptyUIView lays its icon beside the title in a compact-height (landscape iPhone) layout")
     func emptyUIViewUsesHorizontalAxisForCompactHeight() {
         let view = ScreenStateDefaultEmptyUIView()

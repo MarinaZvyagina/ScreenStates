@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.118.0]
+
+- Add a regression test (`accessibilityIdentifierNeverLeaksIntoLabel`) confirming `accessibilityIdentifier` never leaks into `accessibilityLabel` across the default UIKit placeholder views and the Retry/secondary action buttons. `ScreenStateDefaultErrorUIView.retryButton` is now internal, not `private`, so the test can reach it. UIKit-only — no equivalent unit-testable accessibility tree for the SwiftUI side in this test target; documented as a code-review-only guarantee there instead of silently assumed covered. Test-only; no behavior changes.
+
 ## [1.117.0]
 
 - Mark every default placeholder's title as a VoiceOver heading: `.accessibilityHeading(.unspecified)` on the SwiftUI side (Empty's three layouts, Error's `.standard` one — Error's compact layouts show no title), `UIAccessibilityTraits.header` on `ScreenStateDefaultEmptyUIView.titleLabel` (UIKit's Error view has no separate title slot). `.unspecified` rather than a concrete level, since a reusable component shouldn't impose a heading level that might clash with the surrounding screen's own hierarchy. Documented in the Accessibility DocC article.
