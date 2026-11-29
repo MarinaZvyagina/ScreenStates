@@ -197,7 +197,7 @@ public struct ScreenStateDefaultEmptyView: View {
     private var content: some View {
         ContentUnavailableView {
             Label {
-                Text(title).font(theme.titleFont)
+                Text(title).font(theme.titleFont).accessibilityHeading(.unspecified)
             } icon: {
                 icon(size: ScreenStatesMetrics.iconSize)
             }
@@ -212,6 +212,7 @@ public struct ScreenStateDefaultEmptyView: View {
             icon(size: ScreenStatesMetrics.iconSize)
             Text(title)
                 .font(theme.titleFont ?? .headline)
+                .accessibilityHeading(.unspecified)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 24)
@@ -227,6 +228,7 @@ public struct ScreenStateDefaultEmptyView: View {
             Text(title)
                 .font(theme.titleFont ?? .footnote)
                 .foregroundStyle(.secondary)
+                .accessibilityHeading(.unspecified)
         }
         .padding(12)
     }
@@ -370,7 +372,7 @@ public struct ScreenStateDefaultErrorView: View {
     private var content: some View {
         ContentUnavailableView {
             Label {
-                Text(titleText).font(theme.titleFont)
+                Text(titleText).font(theme.titleFont).accessibilityHeading(.unspecified)
             } icon: {
                 icon(size: ScreenStatesMetrics.iconSize)
             }

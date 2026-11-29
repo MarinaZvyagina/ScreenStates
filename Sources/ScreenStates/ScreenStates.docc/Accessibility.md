@@ -22,6 +22,8 @@ Each default placeholder announces its own appearance — `AccessibilityNotifica
 
 It's `nil` for `.data` — your own content is what VoiceOver should read at that point — and, for `.empty`, it's the default "Nothing Here" text; announce your own custom title directly instead if your placeholder shows one, so VoiceOver matches what's on screen. See <doc:GettingStartedWithSwiftUI> and <doc:GettingStartedWithUIKit> for the full examples.
 
+The Empty/Error placeholders' title also carries a heading trait — SwiftUI's `.accessibilityHeading(.unspecified)`, UIKit's `UIAccessibilityTraits.header` — so VoiceOver's rotor can jump straight to it the same way it would a section heading in your own content, without this reusable component forcing a specific level (`.h1`, `.h2`, …) that might clash with the surrounding screen's own heading hierarchy.
+
 ## Reduce Motion
 
 The default Loading placeholder's ring spins via a repeating rotation animation — purely decorative, and exactly the kind of large, continuous motion Reduce Motion exists to suppress. `ScreenStateDefaultLoadingView` reads SwiftUI's `accessibilityReduceMotion` environment value; `ScreenStateDefaultLoadingUIView` reads `UIAccessibility.isReduceMotionEnabled` and also observes `UIAccessibility.reduceMotionStatusDidChangeNotification`, so an already-visible spinner responds immediately if the setting changes while on screen, not just on the next appearance. Either way, the ring stays static — still colorful, just not spinning — instead of disabling itself entirely, since a static ring still communicates "loading" on its own.

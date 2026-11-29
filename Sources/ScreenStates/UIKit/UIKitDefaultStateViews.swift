@@ -280,6 +280,7 @@ public final class ScreenStateDefaultEmptyUIView: UIView {
 
         titleLabel.text = title
         titleLabel.textColor = .secondaryLabel
+        titleLabel.accessibilityTraits.insert(.header)
         updateFont()
         titleLabel.textAlignment = .center
         titleLabel.translatesAutoresizingMaskIntoConstraints = false

@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.117.0]
+
+- Mark every default placeholder's title as a VoiceOver heading: `.accessibilityHeading(.unspecified)` on the SwiftUI side (Empty's three layouts, Error's `.standard` one — Error's compact layouts show no title), `UIAccessibilityTraits.header` on `ScreenStateDefaultEmptyUIView.titleLabel` (UIKit's Error view has no separate title slot). `.unspecified` rather than a concrete level, since a reusable component shouldn't impose a heading level that might clash with the surrounding screen's own hierarchy. Documented in the Accessibility DocC article.
+
 ## [1.116.0]
 
 - Add a CI job (`api-surface-diff-comment`) that posts a human-readable ADDED/REMOVED/CHANGED summary of the public API diff as a PR comment, via a new `Scripts/api-surface-diff.py`. Line-diff-based, not symbol-graph-based — a lighter-weight companion to the existing `diagnose-api-breaking-changes` gate, not a replacement. Updates one comment across repeated pushes (`gh pr comment --edit-last --create-if-none`) and skips posting when there's no public API diff. CI-only; no source changes. This completes Week 22 of `ROADMAP.md`.

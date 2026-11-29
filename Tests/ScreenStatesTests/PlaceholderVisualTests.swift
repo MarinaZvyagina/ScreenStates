@@ -168,6 +168,12 @@ struct PlaceholderVisualTests {
         #expect(view.titleLabel.font.pointSize > standardPointSize)
     }
 
+    @Test("ScreenStateDefaultEmptyUIView marks its title label as a VoiceOver heading")
+    func emptyUIViewTitleIsAccessibilityHeader() {
+        let view = ScreenStateDefaultEmptyUIView()
+        #expect(view.titleLabel.accessibilityTraits.contains(.header))
+    }
+
     @Test("ScreenStateDefaultEmptyUIView lays its icon beside the title in a compact-height (landscape iPhone) layout")
     func emptyUIViewUsesHorizontalAxisForCompactHeight() {
         let view = ScreenStateDefaultEmptyUIView()
