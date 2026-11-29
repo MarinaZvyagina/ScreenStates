@@ -58,7 +58,7 @@ Either way, this is a feature-level change: it needs `PlaceholderVisualTests.swi
 
 ## Reporting bugs and requesting features
 
-Please use the issue templates — they ask for just enough context (platform, Swift/Xcode version, repro steps for bugs) to act on the report without a round trip. For a suspected security vulnerability, see [`SECURITY.md`](SECURITY.md) instead — please don't open a public issue for those.
+Please use the issue templates — they ask for just enough context (platform, Swift/Xcode version, repro steps for bugs) to act on the report without a round trip. If something that used to work broke in a later version, use the **Regression report** template instead of the general bug report — it also asks for the last version you confirmed still worked, which narrows the search to the range between two tags. For a suspected security vulnerability, see [`SECURITY.md`](SECURITY.md) instead — please don't open a public issue for those.
 
 If you're not sure something is a bug, or you're just stuck on how to use an API, [**Q&A Discussions**](https://github.com/MarinaZvyagina/ScreenStates/discussions/categories/q-a) is a lighter-weight alternative to opening an issue.
 

@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.115.0]
+
+- Add a "Regression report" GitHub issue template (`.github/ISSUE_TEMPLATE/regression_report.yml`), distinct from the general bug report: asks for both the first broken version and the last known-good one, narrowing the search to the range between two tags now that releases are being cut again. Cross-referenced from `CONTRIBUTING.md`. Repo-only; no source changes.
+
 ## [1.114.0]
 
 - Add a CI check (`api-reference-check`) that fails if a public top-level type in `Sources/` has no mention in README's API reference table — a static grep-based check on the current state of both, not a diff. Catches a whole new undocumented type; can't see a missing *parameter* on an already-documented initializer (the actual shape of the historical `secondaryAction` gap this was motivated by) — documented as a known scoping limit, not silently overclaimed. CI-only; no source changes.
