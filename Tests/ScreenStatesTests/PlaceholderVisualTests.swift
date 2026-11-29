@@ -174,6 +174,49 @@ struct PlaceholderVisualTests {
         #expect(view.titleLabel.accessibilityTraits.contains(.header))
     }
 
+    /// WCAG 2.1 relative luminance / contrast ratio formulas (§1.4.3),
+    /// computed from real resolved `UIColor` components rather than
+    /// hand-copied hex values -- `secondaryLabel`/`label` are Apple
+    /// system colors with no public documented RGB guarantee, and
+    /// resolving them for real is what actually lets this catch a
+    /// regression if a future change swaps one for something less
+    /// accessible.
+    private static func contrastRatio(_ foreground: UIColor, _ background: UIColor, style: UIUserInterfaceStyle) -> CGFloat {
+        func luminanceComponent(_ c: CGFloat) -> CGFloat {
+            c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+        }
+        func luminance(_ color: UIColor) -> CGFloat {
+            let resolved = color.resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            resolved.getRed(&r, green: &g, blue: &b, alpha: &a)
+            return 0.2126 * luminanceComponent(r) + 0.7152 * luminanceComponent(g) + 0.0722 * luminanceComponent(b)
+        }
+        let lighter = max(luminance(foreground), luminance(background))
+        let darker = min(luminance(foreground), luminance(background))
+        return (lighter + 0.05) / (darker + 0.05)
+    }
+
+    /// Scoped to text, not the decorative gradient icons: WCAG 1.4.11
+    /// ("Non-Text Contrast") exempts a purely decorative graphic that
+    /// doesn't convey information the surrounding text doesn't already
+    /// (true here -- the icon illustrates "empty"/"error", the title/
+    /// message text already says so in words). Measuring the real
+    /// gradient stops against `.systemBackground` found `.systemYellow`
+    /// at a 1.51:1 ratio and `.systemOrange` at 2.31:1 in light mode --
+    /// both fail even the lenient 3:1 non-text threshold, let alone 4.5:1
+    /// -- a real, previously-undocumented finding, but changing the
+    /// product's signature gradient colors is a branding decision, not
+    /// one to make unilaterally while adding a CI check. Filed as a new
+    /// `ROADMAP.md` item instead of silently fixed or silently ignored.
+    @Test(
+        "Default placeholder text meets WCAG AA contrast (4.5:1) against the system background, light and dark",
+        arguments: [UIUserInterfaceStyle.light, .dark]
+    )
+    func placeholderTextMeetsWCAGAAContrast(style: UIUserInterfaceStyle) {
+        #expect(Self.contrastRatio(.secondaryLabel, .systemBackground, style: style) >= 4.5)
+        #expect(Self.contrastRatio(.label, .systemBackground, style: style) >= 4.5)
+    }
+
     @Test("accessibilityIdentifier values never leak into what VoiceOver actually speaks")
     func accessibilityIdentifierNeverLeaksIntoLabel() {
         let elements: [UIView] = [

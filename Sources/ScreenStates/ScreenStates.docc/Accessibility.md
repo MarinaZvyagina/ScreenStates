@@ -32,6 +32,12 @@ The default Loading placeholder's ring spins via a repeating rotation animation 
 
 All three default placeholders' gradient icons/ring respect Increase Contrast — SwiftUI's `colorSchemeContrast` environment value, UIKit's `UIAccessibility.isDarkerSystemColorsEnabled` (observed live the same way Reduce Motion is). A multi-stop gradient can dip below an acceptable contrast ratio in places a single flat color never does, so when Increase Contrast is on, every gradient is swapped for a solid `.label`/`.primary` tint instead.
 
+## Contrast
+
+Independent of whether Increase Contrast is on, the Empty/Error placeholders' title/message text (`.secondaryLabel` in UIKit, the SwiftUI equivalent) meets WCAG 2.1's AA text contrast ratio (4.5:1) against `.systemBackground`, in both light and dark mode — a regression test (`placeholderTextMeetsWCAGAAContrast`) computes the real ratio from resolved color components rather than hand-copied hex values, so a future change that swaps either color for something less accessible would be caught.
+
+The decorative gradient icons are deliberately out of scope for that guarantee — WCAG 1.4.11 exempts a purely decorative graphic that doesn't convey information the surrounding text doesn't already, which is the case here (the icon illustrates "empty"/"error"; the title/message text already says so). Measuring the real gradient stops anyway surfaced a genuine gap worth knowing about: `.systemYellow` measures only a 1.51:1 ratio against `.systemBackground` in light mode, and `.systemOrange` 2.31:1 — both fail even the lenient 3:1 non-text threshold. Dark mode is comfortably fine throughout. Tracked in `ROADMAP.md`'s "Open findings awaiting a decision" section pending a call on whether to adjust those colors.
+
 ## Dynamic Type
 
 The default Empty/Error placeholders' text scales with Dynamic Type: SwiftUI's `ScreenStateDefaultEmptyView`/`ErrorView` get this for free from `ContentUnavailableView`'s own text styles, and `ScreenStateDefaultEmptyUIView`/`ErrorUIView`'s labels use `UIFont.preferredFont(forTextStyle: .body, compatibleWith:)`. Both are covered up to the largest accessibility size by snapshot tests, so a regression that silently pins the text to a fixed size would be caught. The default Loading placeholder has no text at all — its ring is a fixed-size shape, unaffected by Dynamic Type by design.

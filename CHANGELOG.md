@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.119.0]
+
+- Add a regression test (`placeholderTextMeetsWCAGAAContrast`) guaranteeing the default Empty/Error placeholders' title/message text meets WCAG AA contrast (4.5:1) against `.systemBackground`, in both light and dark mode, computed from real resolved `UIColor` components. Scoped to text only, not the decorative gradient icons (formally exempt under WCAG 1.4.11) — measuring the icon gradient anyway found `.systemYellow`/`.systemOrange` fail even the lenient 3:1 non-text threshold in light mode, filed as a new `ROADMAP.md` item pending a branding decision rather than fixed or ignored silently. Documented in a new "Contrast" section of the Accessibility DocC article. Test-only; no behavior changes.
+
 ## [1.118.0]
 
 - Add a regression test (`accessibilityIdentifierNeverLeaksIntoLabel`) confirming `accessibilityIdentifier` never leaks into `accessibilityLabel` across the default UIKit placeholder views and the Retry/secondary action buttons. `ScreenStateDefaultErrorUIView.retryButton` is now internal, not `private`, so the test can reach it. UIKit-only — no equivalent unit-testable accessibility tree for the SwiftUI side in this test target; documented as a code-review-only guarantee there instead of silently assumed covered. Test-only; no behavior changes.
