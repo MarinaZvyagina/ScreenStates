@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.112.0]
+
+- Add a CI job (`test-tsan`) running the full test suite with Thread Sanitizer enabled, to catch a data race the Swift 6 compiler's static isolation checks can't see — relevant around a `nonisolated(unsafe)` property like `ScreenState`'s `currentTask` or `ScreenStateView`'s `state`. `continue-on-error`, like `test-xcode-beta`/`build-visionos` started out; ran clean locally before adding. CI-only; no source changes.
+
 ## [1.111.0]
 
 - Update the "Styling" DocC article's "Theming" section to cover `ScreenStatesThemeTrait` (the UIKit trait-based path) alongside the existing SwiftUI `Environment`-based one, split into SwiftUI/UIKit/"Mixing both paradigms" subsections. Also fixes a now-stale claim this surfaced: both `Styling.md` and the main README's usage section still said "there's no UIKit equivalent," left over from before `ScreenStatesThemeTrait` shipped two entries ago. Docs-only; no source changes.

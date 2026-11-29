@@ -172,7 +172,7 @@ Small, incremental improvements to ScreenStates, one item per day, planned in ba
 
 ## Week 22 — Testing & tooling maturity round 2
 
-- [ ] Add a CI job running the test suite with Thread Sanitizer enabled, to catch a data race the Swift 6 compiler's static checks might miss around a `nonisolated(unsafe)` property.
+- [x] Add a CI job running the test suite with Thread Sanitizer enabled, to catch a data race the Swift 6 compiler's static checks might miss around a `nonisolated(unsafe)` property. (2026-11-26: `test-tsan`, `continue-on-error` like `test-xcode-beta`/`build-visionos` started out. Ran the full suite locally with `-enableThreadSanitizer YES` first — clean, no race reported — before adding it as a CI job.)
 - [ ] Add a lightweight CI check that fails if `Package.swift` gains a `dependencies:` entry without the same PR updating README's "dependency-free" framing.
 - [ ] Add a CI check (grep-based) that fails if a new `public` declaration is added without a corresponding row in README's API reference table — catching the kind of gap the `secondaryAction` convenience-init miss slipped through.
 - [ ] Add a "regression report" issue template distinct from the general bug template, prompting for the last-known-good version — easier to correlate against a tag now that releases are being cut again.

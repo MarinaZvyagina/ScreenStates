@@ -262,6 +262,32 @@ jobs:
             -scheme ScreenStates \
             -destination "platform=iOS Simulator,id=$UDID"
 
+  # Runs the suite under Thread Sanitizer, specifically to catch a data
+  # race the Swift 6 compiler's static isolation checks can't see -- e.g.
+  # around a `nonisolated(unsafe)` property like `ScreenState`'s
+  # `currentTask` or `ScreenStateView`'s `state`, where the type system
+  # trusts the annotation instead of verifying it. continue-on-error
+  # until this has run clean a few times, the same way test-xcode-beta
+  # and build-visionos started out.
+  test-tsan:
+    name: Test on iOS Simulator (Thread Sanitizer)
+    runs-on: macos-latest
+    continue-on-error: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Run tests with Thread Sanitizer
+        run: |
+          set -euo pipefail
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("iPhone"))][0].udid')
+          echo "Using simulator $UDID"
+          xcodebuild test \
+            -scheme ScreenStates \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -enableThreadSanitizer YES
+
   # Verifies the visionOS-specific code paths actually compile. Local dev
   # has no visionOS SDK installed (and disk space is too tight to safely
   # download it), but GitHub's hosted macOS runners carry it already, so
