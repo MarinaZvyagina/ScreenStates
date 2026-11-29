@@ -393,3 +393,42 @@ jobs:
           LATEST_TAG=$(git describe --tags --abbrev=0)
           echo "Comparing against $LATEST_TAG"
           swift package diagnose-api-breaking-changes "$LATEST_TAG"
+
+  # A lightweight, human-readable companion to the full breaking-changes
+  # gate above: summarizes exactly which public/open declarations were
+  # added, removed, or changed versus the PR's base branch, and posts it
+  # as a PR comment so a reviewer doesn't have to go hunting for the API
+  # diff themselves. Line-diff-based (Scripts/api-surface-diff.py), not
+  # symbol-graph-based -- much simpler, but can't see a change that
+  # doesn't touch the declaration's own line (e.g. a doc-comment-only
+  # change). PR-only, since there's no PR to comment on for a direct push.
+  api-surface-diff-comment:
+    name: Post public API diff as a PR comment
+    runs-on: macos-latest
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Diff the public API surface against the base branch
+        id: diff
+        run: |
+          set -euo pipefail
+          git fetch origin "${{ github.base_ref }}"
+          python3 Scripts/api-surface-diff.py "origin/${{ github.base_ref }}" > summary.md
+          if [ -s summary.md ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post or update the PR comment
+        if: steps.diff.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body-file summary.md --edit-last --create-if-none

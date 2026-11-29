@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.116.0]
+
+- Add a CI job (`api-surface-diff-comment`) that posts a human-readable ADDED/REMOVED/CHANGED summary of the public API diff as a PR comment, via a new `Scripts/api-surface-diff.py`. Line-diff-based, not symbol-graph-based — a lighter-weight companion to the existing `diagnose-api-breaking-changes` gate, not a replacement. Updates one comment across repeated pushes (`gh pr comment --edit-last --create-if-none`) and skips posting when there's no public API diff. CI-only; no source changes. This completes Week 22 of `ROADMAP.md`.
+
 ## [1.115.0]
 
 - Add a "Regression report" GitHub issue template (`.github/ISSUE_TEMPLATE/regression_report.yml`), distinct from the general bug report: asks for both the first broken version and the last known-good one, narrowing the search to the range between two tags now that releases are being cut again. Cross-referenced from `CONTRIBUTING.md`. Repo-only; no source changes.
