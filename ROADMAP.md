@@ -188,7 +188,7 @@ Small, incremental improvements to ScreenStates, one item per day, planned in ba
 
 ## Week 24 — Localization reach round 2
 
-- [ ] Add German and Japanese localizations to `Localizable.xcstrings` (currently English/Russian/Spanish/French).
+- [x] Add German and Japanese localizations to `Localizable.xcstrings` (currently English/Russian/Spanish/French). (2026-11-29: added `de`/`ja` for all five existing keys, verified against the exact CI `localization-check` query locally before committing. Updated the Localization DocC article's "Adding a language" example to use `zh-Hans` instead of `de`, since `de` is no longer a hypothetical not-yet-added language.)
 - [ ] Add Simplified Chinese and Arabic localizations (Arabic already has RTL layout tests but no actual translated strings yet).
 - [ ] Audit whether any current string would benefit from `.xcstrings` plural variation; add one if justified, or document why none is needed.
 - [ ] Extend the existing Dynamic Type snapshot tests with a locale axis, confirming the longest-translated string (often German) doesn't clip.

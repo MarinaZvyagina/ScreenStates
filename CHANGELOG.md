@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.120.0]
+
+- Add German (`de`) and Japanese (`ja`) localizations for all five default placeholder strings in `Localizable.xcstrings`, alongside the existing English/Spanish/French/Russian. Verified against the exact CI `localization-check` query locally before committing. Updates README and the Localization DocC article's language list, and swaps that article's "Adding a language" example from `de` to `zh-Hans` since `de` is no longer hypothetical.
+
 ## [1.119.0]
 
 - Add a regression test (`placeholderTextMeetsWCAGAAContrast`) guaranteeing the default Empty/Error placeholders' title/message text meets WCAG AA contrast (4.5:1) against `.systemBackground`, in both light and dark mode, computed from real resolved `UIColor` components. Scoped to text only, not the decorative gradient icons (formally exempt under WCAG 1.4.11) — measuring the icon gradient anyway found `.systemYellow`/`.systemOrange` fail even the lenient 3:1 non-text threshold in light mode, filed as a new `ROADMAP.md` item pending a branding decision rather than fixed or ignored silently. Documented in a new "Contrast" section of the Accessibility DocC article. Test-only; no behavior changes.

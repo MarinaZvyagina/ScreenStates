@@ -4,6 +4,12 @@
     "Connection Issue" : {
       "comment" : "Default title for a connectivity/timeout error.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindungsproblem"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22,6 +28,12 @@
             "value" : "Problème de connexion"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続の問題"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33,6 +45,12 @@
     "Loading" : {
       "comment" : "Announced to VoiceOver and shown as the accessibility label while a screen's data is loading.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geladen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +69,12 @@
             "value" : "Chargement"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み中"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62,6 +86,12 @@
     "Nothing Here" : {
       "comment" : "Default title shown when a screen has no data to display.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts hier"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -80,6 +110,12 @@
             "value" : "Rien à afficher"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここには何もありません"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -91,6 +127,12 @@
     "Retry" : {
       "comment" : "Title of the button that retries loading after an error.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -109,6 +151,12 @@
             "value" : "Réessayer"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -120,6 +168,12 @@
     "Something Went Wrong" : {
       "comment" : "Default title shown when a screen's data failed to load.",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas ist schiefgelaufen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -136,6 +190,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une erreur s'est produite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "問題が発生しました"
           }
         },
         "ru" : {
