@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.114.0]
+
+- Add a CI check (`api-reference-check`) that fails if a public top-level type in `Sources/` has no mention in README's API reference table — a static grep-based check on the current state of both, not a diff. Catches a whole new undocumented type; can't see a missing *parameter* on an already-documented initializer (the actual shape of the historical `secondaryAction` gap this was motivated by) — documented as a known scoping limit, not silently overclaimed. CI-only; no source changes.
+
 ## [1.113.0]
 
 - Add a lightweight CI check (`dependency-free-check`) that fails if `Package.swift` declares an external dependency (`.package(`) while README still uses the "dependency-free" framing — a static consistency check on both files' current state, not a diff against the PR's base branch. CI-only; no source changes.

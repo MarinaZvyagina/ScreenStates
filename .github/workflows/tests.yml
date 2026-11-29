@@ -39,6 +39,47 @@ jobs:
             exit 1
           fi
 
+  # Catches a public top-level type with no mention anywhere in README's
+  # API reference table -- the kind of gap that let `secondaryAction` go
+  # unplumbed through three of four convenience inits for a while (that
+  # specific bug was a missing *parameter* on an existing, documented
+  # type, which this grep-based check can't see; it catches a whole new
+  # symbol flying under the radar instead, the subset that's actually
+  # checkable without a real symbol graph). A static check on the
+  # current state of both Sources/ and README.md, not a diff against a
+  # base branch. A handful of rows document three sibling types at once
+  # via a `Default{Empty,Loading,Error}View`-style brace shorthand rather
+  # than repeating the row three times; the braced-name fallback below
+  # accounts for that convention specifically.
+  api-reference-check:
+    name: Check every public type has a README row
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Fail if a public type is missing from README's API reference table
+        run: |
+          set -euo pipefail
+          TYPES=$(grep -rhoE '^(public|open) (final )?(class|struct|enum|protocol) [A-Za-z0-9_]+' Sources/ScreenStates/ | awk '{print $NF}' | sort -u)
+          MISSING=""
+          while IFS= read -r TYPE; do
+            if grep -qF "$TYPE" README.md; then
+              continue
+            fi
+            BRACED=$(echo "$TYPE" | sed -E 's/(Empty|Loading|Error)/{Empty,Loading,Error}/')
+            if [ "$BRACED" != "$TYPE" ] && grep -qF "$BRACED" README.md; then
+              continue
+            fi
+            MISSING="$MISSING$TYPE"$'\n'
+          done <<< "$TYPES"
+          if [ -n "$MISSING" ]; then
+            echo "::error::These public types have no mention in README.md -- add a row to the API reference table:"
+            echo "$MISSING"
+            exit 1
+          fi
+
   # Catches a string added in English (or any language) without a
   # matching translation somewhere else -- e.g. a new placeholder string
   # that only got an English entry before merge. "Configured languages"
