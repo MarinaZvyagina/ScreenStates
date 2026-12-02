@@ -4,6 +4,12 @@
     "Connection Issue" : {
       "comment" : "Default title for a connectivity/timeout error.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشكلة في الاتصال"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39,12 +45,24 @@
             "state" : "translated",
             "value" : "Проблема с подключением"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接问题"
+          }
         }
       }
     },
     "Loading" : {
       "comment" : "Announced to VoiceOver and shown as the accessibility label while a screen's data is loading.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التحميل"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -80,12 +98,24 @@
             "state" : "translated",
             "value" : "Загрузка"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载"
+          }
         }
       }
     },
     "Nothing Here" : {
       "comment" : "Default title shown when a screen has no data to display.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد شيء هنا"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -121,12 +151,24 @@
             "state" : "translated",
             "value" : "Ничего нет"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这里什么都没有"
+          }
         }
       }
     },
     "Retry" : {
       "comment" : "Title of the button that retries loading after an error.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة المحاولة"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -162,12 +204,24 @@
             "state" : "translated",
             "value" : "Повторить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
+          }
         }
       }
     },
     "Something Went Wrong" : {
       "comment" : "Default title shown when a screen's data failed to load.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ ما"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
@@ -202,6 +256,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Что-то пошло не так"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出了点问题"
           }
         }
       }

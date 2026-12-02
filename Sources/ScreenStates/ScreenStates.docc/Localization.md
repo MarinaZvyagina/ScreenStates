@@ -4,7 +4,7 @@ How the default placeholders' built-in text is localized, how to add a language,
 
 ## Overview
 
-The default Empty/Loading/Error placeholders' text — "Nothing Here," "Loading," "Retry," "Something Went Wrong," "Connection Issue" — comes from a String Catalog, `Resources/Localizable.xcstrings`, resolved from ScreenStates' own bundle (`Bundle.module`) rather than your app's. That's deliberate: a custom title your app passes in (see below) is never run back through localization, and a language you add to *your own* app's catalog has no effect on these five strings — they only ever resolve against ScreenStates' bundle. English, Spanish, French, Russian, German, and Japanese are built in today.
+The default Empty/Loading/Error placeholders' text — "Nothing Here," "Loading," "Retry," "Something Went Wrong," "Connection Issue" — comes from a String Catalog, `Resources/Localizable.xcstrings`, resolved from ScreenStates' own bundle (`Bundle.module`) rather than your app's. That's deliberate: a custom title your app passes in (see below) is never run back through localization, and a language you add to *your own* app's catalog has no effect on these five strings — they only ever resolve against ScreenStates' bundle. English, Spanish, French, Russian, German, Japanese, Simplified Chinese, and Arabic are built in today.
 
 ## Adding a language to ScreenStates
 
@@ -15,7 +15,7 @@ This is a change to the package itself, not something a consuming app can do on 
   "comment" : "Title of the button that retries loading after an error.",
   "localizations" : {
     "en" : { "stringUnit" : { "state" : "translated", "value" : "Retry" } },
-    "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重试" } }
+    "it" : { "stringUnit" : { "state" : "translated", "value" : "Riprova" } }
   }
 }
 ```

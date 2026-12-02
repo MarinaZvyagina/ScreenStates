@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.121.0]
+
+- Add Simplified Chinese (`zh-Hans`) and Arabic (`ar`) localizations for all five default placeholder strings in `Localizable.xcstrings`, alongside the existing English/Spanish/French/Russian/German/Japanese. Verified against the exact CI `localization-check` query locally before committing. The existing Arabic RTL layout snapshot tests only assert gradient-icon pixel position, not text content, so they're unaffected. Updates README and the Localization DocC article's language list, and swaps that article's "Adding a language" example from `zh-Hans` to `it` since `zh-Hans` is no longer hypothetical.
+
 ## [1.120.0]
 
 - Add German (`de`) and Japanese (`ja`) localizations for all five default placeholder strings in `Localizable.xcstrings`, alongside the existing English/Spanish/French/Russian. Verified against the exact CI `localization-check` query locally before committing. Updates README and the Localization DocC article's language list, and swaps that article's "Adding a language" example from `de` to `zh-Hans` since `de` is no longer hypothetical.
