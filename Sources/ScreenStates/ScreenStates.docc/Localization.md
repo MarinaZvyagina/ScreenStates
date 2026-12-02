@@ -22,6 +22,8 @@ This is a change to the package itself, not something a consuming app can do on 
 
 Every one of the five keys needs an entry for every language — a string present in English but missing a translation elsewhere fails CI (see below). `ScreenStatesStrings.swift`'s doc comments list all five keys and their English text if you're starting from scratch.
 
+None of the five currently need a String Catalog plural variation ("1 item" vs. "3 items"): each is a fixed title, button label, or accessibility announcement with no interpolated count — "Nothing Here," "Loading," "Retry," "Something Went Wrong," and "Connection Issue" all read the same regardless of how many things are empty, loading, or erroring. If a future string here ever does carry a count, add the variation then rather than preemptively.
+
 ## Overriding text per-app
 
 You don't need a new language, or a PR, to show different text than the built-in default — two options, depending on how much you want to replace:
