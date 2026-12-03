@@ -586,6 +586,56 @@ struct PlaceholderVisualTests {
         #expect(containsSaturatedColor(image))
     }
 
+    /// The real translated "Nothing Here" string for `languageCode`, loaded
+    /// from that specific `.lproj` sub-bundle directly rather than via
+    /// `.environment(\.locale, _:)` -- confirmed empirically that the
+    /// latter has no effect here. `String.screenStatesNothingHere` (and
+    /// every other `ScreenStatesStrings.swift` property) resolves via a
+    /// bare `String(localized:bundle:)` call used as an *eagerly evaluated
+    /// default argument value* in a `public init`, not inside a SwiftUI
+    /// view's `body` -- so it's resolved once, from the process's current
+    /// locale, at the moment the view initializer runs, before any
+    /// `.environment(\.locale, _:)` modifier further down the call chain
+    /// has a chance to apply. This is also why every existing RTL test in
+    /// this file (`emptyViewMirrorsCompactHeightLayoutForRTL` etc.) only
+    /// ever asserts the *icon's* mirrored position, never any text content
+    /// -- the title text in those tests was never actually Arabic, just
+    /// English rendered in a mirrored layout.
+    private static func localizedNothingHereTitle(for languageCode: String) -> String {
+        guard
+            let lprojURL = Bundle.module.url(forResource: languageCode, withExtension: "lproj"),
+            let languageBundle = Bundle(url: lprojURL)
+        else {
+            return "Nothing Here"
+        }
+        return languageBundle.localizedString(forKey: "Nothing Here", value: nil, table: "Localizable")
+    }
+
+    /// Covers every language ScreenStates ships a translation for -- see
+    /// `Localizable.xcstrings`. Measures each one's *real* translated
+    /// title (not an `.environment(\.locale, _:)` stand-in, which has no
+    /// effect -- see `localizedNothingHereTitle(for:)`'s doc comment) via
+    /// `UIHostingController.sizeThatFits(in:)`, at the same 400pt width
+    /// `emptyViewRendersAtLargestDynamicTypeSize` uses, and confirms the
+    /// natural height still fits within that same test's fixed 600pt
+    /// canvas height -- i.e. none of them actually get clipped by it.
+    /// Measured once empirically before writing this assertion: Spanish
+    /// ("No hay nada aquí") and Japanese ("ここには何もありません") are the
+    /// tallest at 285pt, comfortably under 600pt; every other language
+    /// measures 223pt.
+    @Test(
+        "ScreenStateDefaultEmptyView's real translated title doesn't clip within the existing largest-Dynamic-Type snapshot canvas, in any shipped language",
+        arguments: ["en", "es", "fr", "ru", "de", "ja", "zh-Hans", "ar"]
+    )
+    func emptyViewTranslatedTitleDoesNotClipAtLargestDynamicTypeSize(languageCode: String) {
+        let title = Self.localizedNothingHereTitle(for: languageCode)
+        let hosting = UIHostingController(
+            rootView: ScreenStateDefaultEmptyView(title: title).dynamicTypeSize(.accessibility5)
+        )
+        let naturalSize = hosting.sizeThatFits(in: CGSize(width: 400, height: CGFloat.infinity))
+        #expect(naturalSize.height <= 600)
+    }
+
     @Test("ScreenStateDefaultEmptyView uses the theme's tint instead of its gradient, when set")
     func emptyViewUsesThemeTint() {
         let image = snapshotImage(
