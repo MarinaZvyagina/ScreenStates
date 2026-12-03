@@ -24,6 +24,12 @@ Every one of the five keys needs an entry for every language — a string presen
 
 None of the five currently need a String Catalog plural variation ("1 item" vs. "3 items"): each is a fixed title, button label, or accessibility announcement with no interpolated count — "Nothing Here," "Loading," "Retry," "Something Went Wrong," and "Connection Issue" all read the same regardless of how many things are empty, loading, or erroring. If a future string here ever does carry a count, add the variation then rather than preemptively.
 
+## Dynamic Type across languages
+
+The Empty placeholder's built-in title is covered by a regression test at the largest accessibility Dynamic Type size (`.accessibility5`) in every one of the eight languages above — confirming the real translated text always fits the same canvas the English version does, not just a blank/clipped render. Spanish ("No hay nada aquí") and Japanese ("ここには何もありません") are the tallest today, each comfortably within budget.
+
+If you want to preview or test one of ScreenStates' default placeholders under a *different* language than your Simulator/device is currently set to, note that SwiftUI's `.environment(\.locale, _:)` modifier has **no effect** on this built-in text. Every string in `ScreenStatesStrings.swift` resolves via `String(localized:bundle:)` as an eagerly-evaluated default-argument value in a `public init` — fixed once, from the process's actual current locale, at the moment the view is initialized, before any `.environment` modifier further down the view hierarchy has a chance to apply. To preview a specific language's version of the built-in text, either switch your Simulator's or Xcode preview's actual language setting, or pass the string you want to see directly via `title:` (see below) rather than relying on an environment override.
+
 ## Overriding text per-app
 
 You don't need a new language, or a PR, to show different text than the built-in default — two options, depending on how much you want to replace:

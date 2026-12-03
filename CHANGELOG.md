@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.124.0]
+
+- Add a "Dynamic Type across languages" section to the Localization DocC article: documents the previous entry's largest-Dynamic-Type clipping guarantee (Spanish/Japanese measure tallest today, comfortably within budget), and the `.environment(\.locale, _:)` gotcha that investigation surfaced — it has no effect on any built-in placeholder string, since each resolves as an eagerly-evaluated default-argument value before any environment modifier applies. Completes Week 24 of `ROADMAP.md`. Docs-only; no source changes.
+
 ## [1.123.0]
 
 - Add `emptyViewTranslatedTitleDoesNotClipAtLargestDynamicTypeSize`, a regression test parameterized over all 8 shipped languages confirming the Empty view's real translated title fits within the existing largest-Dynamic-Type snapshot test's canvas (measured Spanish/Japanese as tallest at 285pt against a 600pt budget). Found and worked around a real testability gap along the way: `.environment(\.locale, _:)` has no effect on any `ScreenStatesStrings.swift` string, since each resolves via `String(localized:bundle:)` as an eagerly-evaluated default-argument value, not inside a view's `body` — meaning every existing RTL test in this file only ever exercised the icon's mirrored position, never actual non-English text. The new test loads each language's `.lproj` sub-bundle directly instead. Test-only; no source changes.
