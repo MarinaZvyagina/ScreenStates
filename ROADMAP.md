@@ -196,7 +196,7 @@ Small, incremental improvements to ScreenStates, one item per day, planned in ba
 
 ## Week 25 — Demo app depth round 2
 
-- [ ] Add a Demo app screen demonstrating UIKit pull-to-refresh (Week 20) end-to-end.
+- [ ] Add a Demo app screen demonstrating UIKit pull-to-refresh (Week 20) end-to-end. **Skipped this run (2026-12-08), already done:** `KyloRenViewController.swift` (commit `6ce9caaa2`) already wires `pullToRefresh:` into its `ScreenStateContainerView`, backed by `CharacterFactsListView` being a `UIScrollView` — exactly this, end-to-end, confirmed by re-reading the file. Genuinely ambiguous whether this line means something *more* (a second, dedicated pull-to-refresh-only screen) rather than a stale duplicate of the already-checked Week 20 Demo item — building a second screen that exercises the identical API path with no new angle felt like duplication for duplication's sake rather than a real gap, so left unchecked rather than unilaterally deciding that call.
 - [ ] Add a Demo app screen demonstrating the UIKit theming trait (Week 21).
 - [ ] Add a settings-style Demo app screen letting a person toggle between all six supported languages at runtime.
 - [ ] Add a Demo app screen demonstrating `isData`/`isError` (Week 19) in a realistic conditional-UI spot.
