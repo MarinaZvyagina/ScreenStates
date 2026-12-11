@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.128.0]
+
+- Re-record `Demo/ScreenStatesDemo/Media/demo.gif`: the old GIF predated the Finn, Poe, and Languages tabs entirely (only Rey and Kylo Ren were shown). Captured one full five-tab auto-rotation via `xcrun simctl io <udid> recordVideo`, converted with `ffmpeg` (8fps, 340px wide, palette-based dithering) to match the previous GIF's size/style. Updated both READMEs' alt text and the Demo README's description of how it was recorded. Completes the last of Week 25's Demo app items. Docs/media-only; no source changes.
+
 ## [1.127.0]
 
 - Add a realistic conditional-UI spot for `isData`/`isError` to the Rey Skywalker Demo app screen: a toolbar status dot (green checkmark while `store.state.isData`, red warning while `store.state.isError`, hidden otherwise) that stays visible across every state, since it sits on the surrounding `NavigationStack` rather than inside the content `ScreenStateView` swaps between placeholders and data. Extended the existing `testReyScreenCyclesThroughAllFourStates` XCUITest to also assert both indicator states appear during the cycle, rather than adding a separate app launch. Completes another of Week 25's Demo app items. Demo-only; no package source changes.

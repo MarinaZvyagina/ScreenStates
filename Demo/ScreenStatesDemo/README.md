@@ -1,7 +1,7 @@
 # ScreenStates Demo
 
 <p align="center">
-  <img src="Media/demo.gif" alt="ScreenStates demo: a SwiftUI screen and a UIKit screen each cycling through Loading, Empty, Data, and Error" width="340">
+  <img src="Media/demo.gif" alt="ScreenStates demo: five screens (Rey, Kylo Ren, Finn, Poe, and a Languages settings screen) cycling through Loading, Empty, Data, and Error, with the Poe screen themed in a solid indigo tint" width="340">
 </p>
 
 A runnable iOS app showing the library on five screens, built with two
@@ -57,8 +57,8 @@ calls the exact same reload path. Finn's `FinnFactsService` instead serves
 one page at a time; its tab auto-paginates through all of them, then
 starts over. The app also switches between all five tabs on its own every
 6 seconds, so the whole thing is watchable hands-off — which is how the
-GIF above was recorded (before Finn's, Poe's, and Languages' tabs were
-added, so none of them is shown there yet).
+GIF above was recorded, one full tab rotation captured via
+`xcrun simctl io <udid> recordVideo` and converted with `ffmpeg`.
 
 ## Running it
 
