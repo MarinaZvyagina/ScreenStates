@@ -9,7 +9,12 @@ different paradigms — and, since a plain "Articles" list is a bit dry,
 themed around *Star Wars* characters instead:
 
 - **Rey Skywalker** — SwiftUI, using `ScreenStateStore` + `ScreenStateView`,
-  listing facts about her with a golden-lightsaber accent.
+  listing facts about her with a golden-lightsaber accent. Its toolbar also
+  shows a realistic conditional-UI spot for `isData`/`isError`: a status
+  dot (green checkmark while `store.state.isData`, red warning while
+  `store.state.isError`, hidden otherwise) that stays visible across every
+  state, since it sits on the surrounding `NavigationStack` rather than
+  inside the content `ScreenStateView` swaps.
 - **Kylo Ren** — UIKit, using `ScreenStateStore` + `ScreenStateContainerView`,
   wrapped for the tab bar with `UIViewControllerRepresentable`, with a
   red-lightsaber accent. Its Error placeholder also wires up
@@ -71,14 +76,16 @@ and the default placeholders into a real screen inside a real app. It
 rides the Rey tab's real auto-cycle rather than forcing a state, polling
 for all four to occur at least once within one generous window instead of
 assuming a strict order (launch/warm-up time before the test starts
-polling is real but unpredictable); the Poe tab's test rides the same
-polling strategy, since `PoeFactsService` cycles the same way. A third
-test drives the Kylo Ren tab's deterministic first-call error and taps its
-"Use Cached Data" button, asserting the sample data it shows. A fourth
-switches the Languages tab's picker to Russian and asserts the real
-Cyrillic translation appears in the live preview -- proving the resource
-bundle lookup actually resolves a translation, not silently falling back
-to the English literal (which would look identical to a correct English
+polling is real but unpredictable) — the same test also confirms the
+toolbar's `isData`/`isError` status indicator appears at the right points
+in that cycle; the Poe tab's test rides the same polling strategy, since
+`PoeFactsService` cycles the same way. A third test drives the Kylo Ren
+tab's deterministic first-call error and taps its "Use Cached Data"
+button, asserting the sample data it shows. A fourth switches the
+Languages tab's picker to Russian and asserts the real Cyrillic
+translation appears in the live preview -- proving the resource bundle
+lookup actually resolves a translation, not silently falling back to the
+English literal (which would look identical to a correct English
 selection). Run all four as part of the `ScreenStatesDemo` scheme's test
 action:
 

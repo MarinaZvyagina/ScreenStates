@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.127.0]
+
+- Add a realistic conditional-UI spot for `isData`/`isError` to the Rey Skywalker Demo app screen: a toolbar status dot (green checkmark while `store.state.isData`, red warning while `store.state.isError`, hidden otherwise) that stays visible across every state, since it sits on the surrounding `NavigationStack` rather than inside the content `ScreenStateView` swaps between placeholders and data. Extended the existing `testReyScreenCyclesThroughAllFourStates` XCUITest to also assert both indicator states appear during the cycle, rather than adding a separate app launch. Completes another of Week 25's Demo app items. Demo-only; no package source changes.
+
 ## [1.126.0]
 
 - Add a fifth Demo app screen, "Languages": a settings-style SwiftUI screen with a `Picker` over all eight languages `Localizable.xcstrings` ships, showing a live preview of the Empty placeholder's built-in title in the selected language. Works around the same `.environment(\.locale, _:)` limitation the Localization DocC article documents by loading the chosen language's `.lproj` sub-bundle directly -- the package's own test suite's technique, adapted for an external app target where `Bundle.module` isn't accessible (locates the SPM-generated `ScreenStates_ScreenStates.bundle` via `Bundle.main`, with a scan over `Bundle.allBundles`/`allFrameworks` as a fallback). Honestly scoped to the Empty placeholder's title specifically, the only one of the three default placeholders whose text is overridable per-call. New `testLanguagePreviewScreenShowsLocalizedTitleForSelectedLanguage` XCUITest switches to Russian and asserts the real Cyrillic translation appears, proving the bundle lookup actually resolves a translation rather than silently falling back to English. Completes another of Week 25's Demo app items.

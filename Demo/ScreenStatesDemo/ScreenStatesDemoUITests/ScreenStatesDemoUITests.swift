@@ -21,6 +21,13 @@ import XCTest
 /// `-UITesting` disables the app's own hands-off auto-tab-switching (see
 /// `ScreenStatesDemoApp.autoSwitchTabs()`), which would otherwise carry
 /// the test away from the Rey tab mid-cycle.
+///
+/// Also confirms the toolbar status indicator (`ReyScreen.statusIndicator`,
+/// the demo's conditional-UI spot for `isData`/`isError`): the green
+/// checkmark (`rey.status.data`) should appear at some point during the
+/// data states, and the red warning (`rey.status.error`) during the error
+/// state, riding the same generous polling window as the four placeholder
+/// states above rather than a separate app launch.
 final class ScreenStatesDemoUITests: XCTestCase {
     func testReyScreenCyclesThroughAllFourStates() {
         let app = XCUIApplication()
@@ -33,12 +40,14 @@ final class ScreenStatesDemoUITests: XCTestCase {
         var seenEmpty = false
         var seenError = false
         var seenData = false
+        var seenStatusData = false
+        var seenStatusError = false
 
         // One full cycle (loading + empty/data/error, four times over) is
         // well under 15 seconds; this covers more than one full cycle so
         // a slow start before the test begins polling can't cost a state.
         let deadline = Date().addingTimeInterval(20)
-        while Date() < deadline, !(seenLoading && seenEmpty && seenError && seenData) {
+        while Date() < deadline, !(seenLoading && seenEmpty && seenError && seenData && seenStatusData && seenStatusError) {
             if app.descendants(matching: .any)["screenStates.loading"].exists {
                 seenLoading = true
             }
@@ -51,6 +60,12 @@ final class ScreenStatesDemoUITests: XCTestCase {
             if app.staticTexts["Grew up scavenging starship wreckage on the desert world of Jakku."].exists {
                 seenData = true
             }
+            if app.descendants(matching: .any)["rey.status.data"].exists {
+                seenStatusData = true
+            }
+            if app.descendants(matching: .any)["rey.status.error"].exists {
+                seenStatusError = true
+            }
             Thread.sleep(forTimeInterval: 0.2)
         }
 
@@ -58,6 +73,8 @@ final class ScreenStatesDemoUITests: XCTestCase {
         XCTAssertTrue(seenEmpty, "Expected the Empty placeholder to appear at some point in the cycle")
         XCTAssertTrue(seenError, "Expected the Error placeholder to appear at some point in the cycle")
         XCTAssertTrue(seenData, "Expected a fact from the sample set to appear at some point in the cycle")
+        XCTAssertTrue(seenStatusData, "Expected the toolbar's green isData status indicator to appear at some point in the cycle")
+        XCTAssertTrue(seenStatusError, "Expected the toolbar's red isError status indicator to appear at some point in the cycle")
     }
 
     /// The Kylo Ren tab's `KyloRenFactsService.fetchFacts()` throws on every
