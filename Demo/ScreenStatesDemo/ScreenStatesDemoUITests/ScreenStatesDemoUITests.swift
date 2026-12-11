@@ -86,4 +86,50 @@ final class ScreenStatesDemoUITests: XCTestCase {
         let cachedFact = app.staticTexts["Born Ben Solo, son of Han Solo and Leia Organa."]
         XCTAssertTrue(cachedFact.waitForExistence(timeout: 5), "Expected a fact from CharacterFact.kyloRenSamples to appear after tapping \"Use Cached Data\"")
     }
+
+    /// The Poe tab (`PoeViewController`, built on ``ScreenStateViewController``
+    /// instead of wiring `ScreenStateContainerView` by hand like Kylo Ren
+    /// does) exists mainly to exercise `ScreenStatesThemeTrait` -- that
+    /// part is a solid-indigo tint on the default placeholders, confirmed
+    /// visually, not something this text-only XCUITest suite can assert on
+    /// (same limitation as the tint colors Rey/Kylo Ren already have,
+    /// neither of which is asserted on here either). What this test does
+    /// confirm end-to-end is that the screen itself is wired correctly:
+    /// `PoeFactsService.fetchFacts()` cycles deterministically by call
+    /// count exactly like `ReyFactsService` does, so the same
+    /// generous-window polling strategy applies.
+    func testPoeScreenCyclesThroughAllFourStates() {
+        let app = XCUIApplication()
+        app.launchArguments = ["UITesting"]
+        app.launch()
+
+        app.tabBars.buttons["Poe"].tap()
+
+        var seenLoading = false
+        var seenEmpty = false
+        var seenError = false
+        var seenData = false
+
+        let deadline = Date().addingTimeInterval(20)
+        while Date() < deadline, !(seenLoading && seenEmpty && seenError && seenData) {
+            if app.descendants(matching: .any)["screenStates.loading"].exists {
+                seenLoading = true
+            }
+            if app.descendants(matching: .any)["screenStates.empty"].exists {
+                seenEmpty = true
+            }
+            if app.descendants(matching: .any)["screenStates.error"].exists {
+                seenError = true
+            }
+            if app.staticTexts["A daring X-wing pilot and decorated Resistance officer."].exists {
+                seenData = true
+            }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+
+        XCTAssertTrue(seenLoading, "Expected the Loading placeholder to appear at some point in the cycle")
+        XCTAssertTrue(seenEmpty, "Expected the Empty placeholder to appear at some point in the cycle")
+        XCTAssertTrue(seenError, "Expected the Error placeholder to appear at some point in the cycle")
+        XCTAssertTrue(seenData, "Expected a fact from the sample set to appear at some point in the cycle")
+    }
 }

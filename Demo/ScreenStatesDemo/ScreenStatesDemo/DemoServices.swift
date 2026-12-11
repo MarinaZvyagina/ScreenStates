@@ -34,6 +34,25 @@ actor KyloRenFactsService {
     }
 }
 
+/// Backs ``PoeViewController``: the same deterministic empty/data/error/
+/// partial-data cycle as ``ReyFactsService``, since the Poe screen's own
+/// new angle is `ScreenStatesThemeTrait`, not a different error-handling
+/// shape -- that's already covered by Rey and Kylo Ren.
+actor PoeFactsService {
+    private var callCount = 0
+
+    func fetchFacts() async throws -> [CharacterFact] {
+        callCount += 1
+        try await Task.sleep(for: .milliseconds(700))
+        switch callCount % 4 {
+        case 1: return []
+        case 2: return CharacterFact.poeSamples
+        case 3: throw DemoError.network
+        default: return Array(CharacterFact.poeSamples.prefix(2))
+        }
+    }
+}
+
 /// Backs ``FinnScreen``: a real paginated backend, one page of
 /// `CharacterFact.finnPages` per call, instead of ``ReyFactsService``'s
 /// everything-at-once shape. `fetchNextPage()` returns `[]` once every

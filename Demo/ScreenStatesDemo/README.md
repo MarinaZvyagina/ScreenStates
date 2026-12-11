@@ -4,7 +4,7 @@
   <img src="Media/demo.gif" alt="ScreenStates demo: a SwiftUI screen and a UIKit screen each cycling through Loading, Empty, Data, and Error" width="340">
 </p>
 
-A runnable iOS app showing the library on three screens, built with two
+A runnable iOS app showing the library on four screens, built with two
 different paradigms — and, since a plain "Articles" list is a bit dry,
 themed around *Star Wars* characters instead:
 
@@ -21,20 +21,28 @@ themed around *Star Wars* characters instead:
 - **Finn** — SwiftUI, same as Rey but driven by `loadNextPage(_:)` instead
   of a single `loadCollection(_:)`: it fetches one page of facts at a
   time, showing a spinner at the bottom of the list (`isLoadingNextPage`)
-  while the next page is in flight. No character artwork is used anywhere
-  on any screen — just SF Symbols and text, to stay clear of
-  Lucasfilm/Disney-owned imagery.
+  while the next page is in flight.
+- **Poe Dameron** — UIKit, like Kylo Ren, but built on the
+  `ScreenStateViewController` base class instead of wiring
+  `ScreenStateContainerView` by hand — the boilerplate that class exists to
+  remove. Also the one screen exercising `ScreenStatesThemeTrait`: a solid
+  indigo tint (`view.traitOverrides.screenStatesTheme = ScreenStatesTheme(tint:
+  .indigo)`) replaces the default gradient on all three of its placeholders.
 
-Rey and Kylo Ren call a simulated, flaky `ReyFactsService` /
-`KyloRenFactsService` through the library's real `loadCollection(_:)` API
-every couple of seconds, so opening either tab cycles through **Loading →
-Empty → Data → Error → Data** entirely on its own — no backend required.
-The Retry button on the Error placeholder calls the exact same reload
-path. Finn's `FinnFactsService` instead serves one page at a time; its
-tab auto-paginates through all of them, then starts over. The app also
-switches between all three tabs on its own every 6 seconds, so the whole
-thing is watchable hands-off — which is how the GIF above was recorded
-(before Finn's tab was added, so it isn't shown there yet).
+No character artwork is used anywhere on any screen — just SF Symbols and
+text, to stay clear of Lucasfilm/Disney-owned imagery.
+
+Rey, Kylo Ren, and Poe call a simulated, flaky `ReyFactsService` /
+`KyloRenFactsService` / `PoeFactsService` through the library's real
+`loadCollection(_:)` API every couple of seconds, so opening any of those
+tabs cycles through **Loading → Empty → Data → Error → Data** entirely on
+its own — no backend required. The Retry button on the Error placeholder
+calls the exact same reload path. Finn's `FinnFactsService` instead serves
+one page at a time; its tab auto-paginates through all of them, then
+starts over. The app also switches between all four tabs on its own every
+6 seconds, so the whole thing is watchable hands-off — which is how the
+GIF above was recorded (before Finn's and Poe's tabs were added, so
+neither is shown there yet).
 
 ## Running it
 
@@ -52,10 +60,11 @@ and the default placeholders into a real screen inside a real app. It
 rides the Rey tab's real auto-cycle rather than forcing a state, polling
 for all four to occur at least once within one generous window instead of
 assuming a strict order (launch/warm-up time before the test starts
-polling is real but unpredictable). A second test drives the Kylo Ren
-tab's deterministic first-call error and taps its "Use Cached Data"
-button, asserting the sample data it shows. Run both as part of the
-`ScreenStatesDemo` scheme's test action:
+polling is real but unpredictable); the Poe tab's test rides the same
+polling strategy, since `PoeFactsService` cycles the same way. A third
+test drives the Kylo Ren tab's deterministic first-call error and taps its
+"Use Cached Data" button, asserting the sample data it shows. Run all
+three as part of the `ScreenStatesDemo` scheme's test action:
 
 ```sh
 UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("iPhone"))][0].udid')

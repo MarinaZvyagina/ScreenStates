@@ -514,12 +514,14 @@ ScreenStateContainerView<[Article]>(
 
 ## Demo app
 
-[`Demo/ScreenStatesDemo`](Demo/ScreenStatesDemo) is a runnable three-screen app —
-two SwiftUI screens (Rey Skywalker, Finn) and one UIKit screen (Kylo Ren) —
-that auto-cycles through all four states every couple of seconds using the
-library's real API. Finn's screen instead auto-cycles through
-`loadNextPage(_:)`'s pagination, one page at a time. Open
-`Demo/ScreenStatesDemo/ScreenStatesDemo.xcodeproj` and run it.
+[`Demo/ScreenStatesDemo`](Demo/ScreenStatesDemo) is a runnable four-screen app —
+two SwiftUI screens (Rey Skywalker, Finn) and two UIKit screens (Kylo Ren, Poe
+Dameron) — that auto-cycles through all four states every couple of seconds
+using the library's real API. Finn's screen instead auto-cycles through
+`loadNextPage(_:)`'s pagination, one page at a time. Poe's screen is built on
+`ScreenStateViewController` instead of wiring `ScreenStateContainerView` by
+hand like Kylo Ren's does, and applies `ScreenStatesThemeTrait` for a solid
+indigo tint. Open `Demo/ScreenStatesDemo/ScreenStatesDemo.xcodeproj` and run it.
 
 ## Documentation
 

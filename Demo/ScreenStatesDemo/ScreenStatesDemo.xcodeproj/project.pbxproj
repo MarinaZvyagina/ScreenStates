@@ -11,8 +11,10 @@
 		6E238544A8105BFACB1D59C8 /* DemoServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7150E3F796C84F47E330D8F7 /* DemoServices.swift */; };
 		8F3ABAC793D152FFC7C19822 /* ScreenStatesDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F87FC493B6A0D0FC22D666 /* ScreenStatesDemoUITests.swift */; };
 		A73185F0CBB4A4FC192CF27C /* FinnScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B79FD51CE4F1964592BE19 /* FinnScreen.swift */; };
+		B7920EBD8B94BCD3690DE4DD /* PoeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37B5ECAE5A826BA51D722A96 /* PoeViewController.swift */; };
 		C5D37F42ED8973A046B1F3CE /* ReyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A179D783DCF4F63BBFCB81 /* ReyScreen.swift */; };
 		CD5A86BA81C9B37C120482CE /* KyloRenScreenRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BCC074E4C9FFFA231143A03 /* KyloRenScreenRepresentable.swift */; };
+		D3158D5FA309D2763461BA51 /* PoeScreenRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23E05D1F19F070345017DC93 /* PoeScreenRepresentable.swift */; };
 		D96598888753E7BE4A560FB1 /* DemoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B692F80BCA903AF929766F /* DemoModels.swift */; };
 		DF9AE17F507BDECDAF6A01A6 /* ScreenStatesDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AED60AC71406B53F6AC175F /* ScreenStatesDemoApp.swift */; };
 		EC9F51BAD547FDC6D8D01415 /* CharacterFactsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22DCFAF90D9B19DB7ADC9CD6 /* CharacterFactsListView.swift */; };
@@ -34,7 +36,9 @@
 		10DA3CEF534D19FC5BCF1EE0 /* ScreenStatesDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ScreenStatesDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		22DCFAF90D9B19DB7ADC9CD6 /* CharacterFactsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterFactsListView.swift; sourceTree = "<group>"; };
 		236D974A296C57D39BB860D7 /* KyloRenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KyloRenViewController.swift; sourceTree = "<group>"; };
+		23E05D1F19F070345017DC93 /* PoeScreenRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoeScreenRepresentable.swift; sourceTree = "<group>"; };
 		2BCC074E4C9FFFA231143A03 /* KyloRenScreenRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KyloRenScreenRepresentable.swift; sourceTree = "<group>"; };
+		37B5ECAE5A826BA51D722A96 /* PoeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoeViewController.swift; sourceTree = "<group>"; };
 		5160183147BF3BCF4D746D9D /* ScreenStates */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ScreenStates; path = ../..; sourceTree = SOURCE_ROOT; };
 		7150E3F796C84F47E330D8F7 /* DemoServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoServices.swift; sourceTree = "<group>"; };
 		77A179D783DCF4F63BBFCB81 /* ReyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReyScreen.swift; sourceTree = "<group>"; };
@@ -84,6 +88,8 @@
 				E3B79FD51CE4F1964592BE19 /* FinnScreen.swift */,
 				2BCC074E4C9FFFA231143A03 /* KyloRenScreenRepresentable.swift */,
 				236D974A296C57D39BB860D7 /* KyloRenViewController.swift */,
+				23E05D1F19F070345017DC93 /* PoeScreenRepresentable.swift */,
+				37B5ECAE5A826BA51D722A96 /* PoeViewController.swift */,
 				77A179D783DCF4F63BBFCB81 /* ReyScreen.swift */,
 				9AED60AC71406B53F6AC175F /* ScreenStatesDemoApp.swift */,
 			);
@@ -194,6 +200,8 @@
 				A73185F0CBB4A4FC192CF27C /* FinnScreen.swift in Sources */,
 				CD5A86BA81C9B37C120482CE /* KyloRenScreenRepresentable.swift in Sources */,
 				F5C86DF269600B542EE3BB81 /* KyloRenViewController.swift in Sources */,
+				D3158D5FA309D2763461BA51 /* PoeScreenRepresentable.swift in Sources */,
+				B7920EBD8B94BCD3690DE4DD /* PoeViewController.swift in Sources */,
 				C5D37F42ED8973A046B1F3CE /* ReyScreen.swift in Sources */,
 				DF9AE17F507BDECDAF6A01A6 /* ScreenStatesDemoApp.swift in Sources */,
 			);

@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.125.0]
+
+- Add a fourth Demo app screen, Poe Dameron: UIKit, built on `ScreenStateViewController` instead of wiring `ScreenStateContainerView` by hand (the first Demo coverage of that base class), and the first screen applying `ScreenStatesThemeTrait` — `view.traitOverrides.screenStatesTheme = ScreenStatesTheme(tint: .indigo)`, the exact example from the Styling DocC article. Confirmed the indigo tint actually reaches the default Loading placeholder in the running app (not just the package's own unit test) via a real simulator screenshot. New `PoeFactsService`/`CharacterFact.poeSamples` mirror `ReyFactsService`'s deterministic empty/data/error/partial-data cycle, since this screen's new angle is the theme, not a different error-handling shape. New `testPoeScreenCyclesThroughAllFourStates` XCUITest, matching existing precedent of asserting on visible text, not tint color. Completes one of Week 25's Demo app items.
+
 ## [1.124.0]
 
 - Add a "Dynamic Type across languages" section to the Localization DocC article: documents the previous entry's largest-Dynamic-Type clipping guarantee (Spanish/Japanese measure tallest today, comfortably within budget), and the `.environment(\.locale, _:)` gotcha that investigation surfaced — it has no effect on any built-in placeholder string, since each resolves as an eagerly-evaluated default-argument value before any environment modifier applies. Completes Week 24 of `ROADMAP.md`. Docs-only; no source changes.

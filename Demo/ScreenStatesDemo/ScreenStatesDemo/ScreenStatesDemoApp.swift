@@ -1,12 +1,14 @@
 import Foundation
 import SwiftUI
 
-/// Three screens, two paradigms: "Rey Skywalker" and "Finn" are built with
-/// SwiftUI's `ScreenStateView`, "Kylo Ren" with UIKit's
-/// `ScreenStateContainerView`. Rey and Kylo Ren auto-cycle through
+/// Four screens, two paradigms: "Rey Skywalker" and "Finn" are built with
+/// SwiftUI's `ScreenStateView`, "Kylo Ren" and "Poe" with UIKit's
+/// `ScreenStateContainerView` (Kylo Ren wires it by hand; Poe uses the
+/// `ScreenStateViewController` base class instead, and applies
+/// `ScreenStatesThemeTrait`). Rey, Kylo Ren, and Poe auto-cycle through
 /// Loading, Empty, Data, and Error every couple of seconds; Finn instead
 /// auto-cycles through `loadNextPage(_:)`'s pagination, one page at a
-/// time — see `FinnScreen`. All three run without any manual interaction,
+/// time — see `FinnScreen`. All four run without any manual interaction,
 /// and the app hops between tabs on its own, so the whole thing is
 /// watchable hands-off.
 @main
@@ -28,6 +30,11 @@ struct ScreenStatesDemoApp: App {
                 FinnScreen()
                     .tabItem { Label("Finn", systemImage: "shield.lefthalf.filled") }
                     .tag(2)
+
+                PoeScreenRepresentable()
+                    .tabItem { Label("Poe", systemImage: "airplane") }
+                    .tag(3)
+                    .ignoresSafeArea(edges: .bottom)
             }
             .task { await autoSwitchTabs() }
         }
@@ -41,7 +48,7 @@ struct ScreenStatesDemoApp: App {
         guard !ProcessInfo.processInfo.arguments.contains("UITesting") else { return }
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(6))
-            selection = (selection + 1) % 3
+            selection = (selection + 1) % 4
         }
     }
 }

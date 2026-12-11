@@ -28,6 +28,13 @@ extension CharacterFact {
         CharacterFact(icon: "crown.fill", text: "Rises to become Supreme Leader of the First Order.")
     ]
 
+    static let poeSamples: [CharacterFact] = [
+        CharacterFact(icon: "airplane", text: "A daring X-wing pilot and decorated Resistance officer."),
+        CharacterFact(icon: "antenna.radiowaves.left.and.right", text: "Flies his trusty X-wing, Black One, into combat."),
+        CharacterFact(icon: "flag.fill", text: "Leads the Resistance's fleet after Leia Organa's death."),
+        CharacterFact(icon: "star.fill", text: "Becomes General of the New Republic's unified defense fleet.")
+    ]
+
     /// Three pages' worth of facts for ``FinnScreen``, fetched one page at
     /// a time via ``FinnFactsService/fetchNextPage()`` instead of all at
     /// once — see `loadNextPage(_:)`.
