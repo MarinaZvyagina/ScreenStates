@@ -4,7 +4,7 @@
   <img src="Media/demo.gif" alt="ScreenStates demo: a SwiftUI screen and a UIKit screen each cycling through Loading, Empty, Data, and Error" width="340">
 </p>
 
-A runnable iOS app showing the library on four screens, built with two
+A runnable iOS app showing the library on five screens, built with two
 different paradigms — and, since a plain "Articles" list is a bit dry,
 themed around *Star Wars* characters instead:
 
@@ -28,6 +28,17 @@ themed around *Star Wars* characters instead:
   remove. Also the one screen exercising `ScreenStatesThemeTrait`: a solid
   indigo tint (`view.traitOverrides.screenStatesTheme = ScreenStatesTheme(tint:
   .indigo)`) replaces the default gradient on all three of its placeholders.
+- **Languages** — SwiftUI, a settings-style screen with no character and
+  nothing to auto-cycle: a `Picker` over all eight languages
+  `Localizable.xcstrings` ships, with a live preview of the Empty
+  placeholder's built-in title in the selected language. Demonstrates (and
+  honestly documents in its own UI) a real constraint from the
+  Localization DocC article: `.environment(\.locale, _:)` has no effect on
+  any built-in placeholder string, so the preview instead loads the
+  chosen language's `.lproj` sub-bundle directly, the same technique the
+  package's own test suite uses — only the Empty placeholder's `title:`
+  is actually overridable this way; Loading has no visible text, and
+  Error's title/Retry text have no override point.
 
 No character artwork is used anywhere on any screen — just SF Symbols and
 text, to stay clear of Lucasfilm/Disney-owned imagery.
@@ -39,10 +50,10 @@ tabs cycles through **Loading → Empty → Data → Error → Data** entirely o
 its own — no backend required. The Retry button on the Error placeholder
 calls the exact same reload path. Finn's `FinnFactsService` instead serves
 one page at a time; its tab auto-paginates through all of them, then
-starts over. The app also switches between all four tabs on its own every
+starts over. The app also switches between all five tabs on its own every
 6 seconds, so the whole thing is watchable hands-off — which is how the
-GIF above was recorded (before Finn's and Poe's tabs were added, so
-neither is shown there yet).
+GIF above was recorded (before Finn's, Poe's, and Languages' tabs were
+added, so none of them is shown there yet).
 
 ## Running it
 
@@ -63,8 +74,13 @@ assuming a strict order (launch/warm-up time before the test starts
 polling is real but unpredictable); the Poe tab's test rides the same
 polling strategy, since `PoeFactsService` cycles the same way. A third
 test drives the Kylo Ren tab's deterministic first-call error and taps its
-"Use Cached Data" button, asserting the sample data it shows. Run all
-three as part of the `ScreenStatesDemo` scheme's test action:
+"Use Cached Data" button, asserting the sample data it shows. A fourth
+switches the Languages tab's picker to Russian and asserts the real
+Cyrillic translation appears in the live preview -- proving the resource
+bundle lookup actually resolves a translation, not silently falling back
+to the English literal (which would look identical to a correct English
+selection). Run all four as part of the `ScreenStatesDemo` scheme's test
+action:
 
 ```sh
 UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("iPhone"))][0].udid')

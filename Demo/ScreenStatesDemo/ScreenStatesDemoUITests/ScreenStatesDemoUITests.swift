@@ -132,4 +132,29 @@ final class ScreenStatesDemoUITests: XCTestCase {
         XCTAssertTrue(seenError, "Expected the Error placeholder to appear at some point in the cycle")
         XCTAssertTrue(seenData, "Expected a fact from the sample set to appear at some point in the cycle")
     }
+
+    /// `LanguagePreviewScreen` locates the `ScreenStates` resource bundle
+    /// at runtime (`Bundle.module` isn't accessible from an external app
+    /// target) to resolve a translated title for its live preview. This
+    /// is the one piece of that screen that can silently fail without
+    /// looking broken -- a bad bundle lookup falls back to the English
+    /// literal, which looks identical to a correctly-resolved English
+    /// selection. Switching to Russian and asserting the real Cyrillic
+    /// translation appears is what actually proves the lookup works,
+    /// rather than quietly always showing the English fallback.
+    func testLanguagePreviewScreenShowsLocalizedTitleForSelectedLanguage() {
+        let app = XCUIApplication()
+        app.launchArguments = ["UITesting"]
+        app.launch()
+
+        app.tabBars.buttons["Languages"].tap()
+
+        XCTAssertTrue(app.staticTexts["Nothing Here"].waitForExistence(timeout: 5), "Expected the English title by default")
+
+        app.buttons["Language, English"].tap()
+        app.buttons["Russian"].tap()
+
+        let russianTitle = app.staticTexts["Ничего нет"]
+        XCTAssertTrue(russianTitle.waitForExistence(timeout: 5), "Expected the live preview to show the real Russian translation after selecting Russian, not a silently-failed English fallback")
+    }
 }
