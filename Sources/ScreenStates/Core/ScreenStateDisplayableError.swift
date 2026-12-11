@@ -15,7 +15,10 @@
 /// ``ScreenState/displayMessage(for:)`` checks for this conformance and
 /// falls back to `localizedDescription` for every other error — adopt it on
 /// your own error types and the default Error placeholders pick it up with
-/// no call-site changes.
+/// no call-site changes. `displayMessage` is a computed property, not a
+/// value captured once at `init` time, so it's free to resolve fresh from
+/// `String(localized:)` on every access — see the Error Presentation DocC
+/// article's localized example.
 public protocol ScreenStateDisplayableError: Error {
     /// The message to show the person using the app.
     var displayMessage: String { get }

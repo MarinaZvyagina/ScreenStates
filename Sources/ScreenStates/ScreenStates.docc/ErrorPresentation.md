@@ -43,6 +43,30 @@ store.setError(APIError(displayMessage: "That article was removed."))
 
 ``ScreenState/displayMessage(for:)`` checks for that conformance and falls back to `localizedDescription` for every other error. The default Error placeholders call it instead of `error.localizedDescription` directly, so adopting ``ScreenStateDisplayableError`` is enough to change what they show — no call-site changes needed.
 
+`displayMessage` is a computed property, not a value captured once at `init` time — so, unlike the package's own built-in placeholder strings (see <doc:Localization>'s "Dynamic Type across languages" section for why those resolve once, eagerly, and don't respond to a later locale change), your own `displayMessage` is free to resolve fresh from `String(localized:)` on every access:
+
+```swift
+struct APIError: ScreenStateDisplayableError {
+    enum Reason {
+        case articleRemoved
+        case rateLimited
+    }
+
+    let reason: Reason
+
+    var displayMessage: String {
+        switch reason {
+        case .articleRemoved:
+            String(localized: "That article was removed.", comment: "Shown when a fetched article no longer exists")
+        case .rateLimited:
+            String(localized: "Too many requests. Try again in a moment.", comment: "Shown when the API rate-limits the request")
+        }
+    }
+}
+```
+
+Put these strings in your app's own String Catalog like any other user-facing text — `ScreenStateDisplayableError` doesn't impose any localization mechanism of its own, it just gives the default Error placeholders a hook to call into whatever yours already is.
+
 ## See Also
 
 - ``ScreenState``

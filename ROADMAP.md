@@ -204,7 +204,7 @@ Small, incremental improvements to ScreenStates, one item per day, planned in ba
 
 ## Week 26 — Error presentation depth round 2
 
-- [ ] Add a `ScreenStateDisplayableError` example with a localized `displayMessage` (today's example is a single hardcoded English string), documented in the Error Presentation article.
+- [x] Add a `ScreenStateDisplayableError` example with a localized `displayMessage` (today's example is a single hardcoded English string), documented in the Error Presentation article. (2026-12-11: added alongside the existing hardcoded-English example rather than replacing it -- the original stays as the simplest possible case. The new one clarifies a non-obvious point: `displayMessage` is a computed property read fresh on every access, not captured once at `init` time the way the package's own built-in placeholder strings are, so it's free to use `String(localized:)` without hitting the gotcha documented in the Localization article. Updated `ScreenStateDisplayableError`'s own doc comment to match, so the two don't drift out of sync. Left the Demo app's `FinnServiceError` (the existing runnable recipe example) untouched -- it has no actual String Catalog behind it, so making its string nominally "localized" with nothing to translate into would be more misleading than the current honest hardcoded English.)
 - [ ] Add `ScreenState.isServerError(_:)`, recognizing a 5xx-style server error distinct from a connectivity error, with its own icon/title treatment.
 - [ ] Thread the new server-error treatment through both SwiftUI and UIKit default Error placeholders, matching the connectivity-error pattern.
 - [ ] Add regression + snapshot tests for the new server-error treatment across both placeholder flavors.
