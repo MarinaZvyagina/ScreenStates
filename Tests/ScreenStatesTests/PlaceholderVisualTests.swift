@@ -32,6 +32,9 @@ struct PlaceholderVisualTests {
     private struct SampleDisplayableError: ScreenStateDisplayableError {
         let displayMessage: String
     }
+    private struct SampleServerError: ScreenStateServerError {
+        let statusCode: Int
+    }
 
     @Test("ScreenStateDefaultLoadingUIView tints its ring with a colorful gradient, not a plain gray spinner")
     func loadingUIViewIsColorful() {
@@ -284,6 +287,19 @@ struct PlaceholderVisualTests {
     @Test("ScreenStateDefaultErrorUIView still renders a colorful icon for a connectivity URLError at the largest accessibility Dynamic Type size")
     func errorUIViewIsColorfulForConnectivityErrorAtLargestDynamicTypeSize() {
         let view = ScreenStateDefaultErrorUIView(error: URLError(.notConnectedToInternet))
+        view.updateFont(contentSizeCategory: .accessibilityExtraExtraExtraLarge)
+        #expect(containsSaturatedColor(view.iconView.image ?? UIImage()))
+    }
+
+    @Test("ScreenStateDefaultErrorUIView still renders a colorful icon for a 5xx ScreenStateServerError")
+    func errorUIViewIsColorfulForServerError() {
+        let view = ScreenStateDefaultErrorUIView(error: SampleServerError(statusCode: 503))
+        #expect(containsSaturatedColor(view.iconView.image ?? UIImage()))
+    }
+
+    @Test("ScreenStateDefaultErrorUIView still renders a colorful icon for a 5xx ScreenStateServerError at the largest accessibility Dynamic Type size")
+    func errorUIViewIsColorfulForServerErrorAtLargestDynamicTypeSize() {
+        let view = ScreenStateDefaultErrorUIView(error: SampleServerError(statusCode: 503))
         view.updateFont(contentSizeCategory: .accessibilityExtraExtraExtraLarge)
         #expect(containsSaturatedColor(view.iconView.image ?? UIImage()))
     }
@@ -675,6 +691,27 @@ struct PlaceholderVisualTests {
         // test above.
         let renderer = ImageRenderer(
             content: ScreenStateDefaultErrorView(error: URLError(.notConnectedToInternet))
+                .dynamicTypeSize(.accessibility5)
+                .frame(width: 400))
+        renderer.scale = 2
+        #expect(containsSaturatedColor(renderer.uiImage ?? UIImage()))
+    }
+
+    @Test("ScreenStateDefaultErrorView still renders a colorful icon for a 5xx ScreenStateServerError")
+    func errorViewIsColorfulForServerError() {
+        let image = snapshotImage(
+            of: ScreenStateDefaultErrorView(error: SampleServerError(statusCode: 503)),
+            size: CGSize(width: 300, height: 300)
+        )
+        #expect(containsSaturatedColor(image))
+    }
+
+    @Test("ScreenStateDefaultErrorView still renders a colorful icon for a 5xx ScreenStateServerError at the largest accessibility Dynamic Type size")
+    func errorViewIsColorfulForServerErrorAtLargestDynamicTypeSize() {
+        // Fixed width only, same reason as the generic largest-Dynamic-Type
+        // test above.
+        let renderer = ImageRenderer(
+            content: ScreenStateDefaultErrorView(error: SampleServerError(statusCode: 503))
                 .dynamicTypeSize(.accessibility5)
                 .frame(width: 400))
         renderer.scale = 2

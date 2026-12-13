@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.132.0]
+
+- Add regression + snapshot tests for the server-error treatment across both placeholder flavors, mirroring the existing connectivity-error coverage exactly: a colorful-icon snapshot test at both standard and largest Dynamic Type sizes for each of `ScreenStateDefaultErrorView`/`ScreenStateDefaultErrorUIView`, plus a Core-level regression test confirming `accessibilityAnnouncement` uses the new "Service Unavailable" title for a `ScreenStateServerError`. Completes another of Week 26's ROADMAP.md items. Test-only; no source changes.
+
 ## [1.131.0]
 
 - Thread `ScreenState.isServerError(_:)`'s 5xx-style server-error treatment through both default Error placeholders, matching the existing connectivity-aware pattern: a `server.rack` icon (verified as a real SF Symbol before relying on it) and, SwiftUI only — UIKit's Error placeholder has no separate title slot — a new "Service Unavailable" title (localized across all 8 shipped languages) instead of "Something Went Wrong". `accessibilityAnnouncement` reflects the same three-way distinction (connectivity/server/generic), so VoiceOver matches what's on screen. Verified by rendering the new treatment via `ImageRenderer` before committing, not just by code review. Additive API; no source changes needed at existing call sites.

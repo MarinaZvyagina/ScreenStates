@@ -70,6 +70,12 @@ struct ScreenStateTests {
         #expect(ScreenState<Int>.error(error).accessibilityAnnouncement == "\(String.screenStatesConnectionIssue). \(error.localizedDescription)")
     }
 
+    @Test("accessibilityAnnouncement uses the Service Unavailable title instead for a 5xx ScreenStateServerError")
+    func accessibilityAnnouncementForServerError() {
+        let error = SampleServerError(statusCode: 503)
+        #expect(ScreenState<Int>.error(error).accessibilityAnnouncement == "\(String.screenStatesServiceUnavailable). \(error.localizedDescription)")
+    }
+
     @Test("isConnectivityError(_:) is true for a URLError indicating no connectivity or a timed-out request")
     func isConnectivityErrorForQualifyingCodes() {
         #expect(ScreenState<Int>.isConnectivityError(URLError(.notConnectedToInternet)))
