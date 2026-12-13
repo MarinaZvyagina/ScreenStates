@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.130.0]
+
+- Add `ScreenState.isServerError(_:)`, recognizing a 5xx-style server error distinct from `isConnectivityError(_:)`'s transport-level check. `URLError` has no HTTP status code of its own (a non-2xx response completes successfully at the `URLSession` level), so this checks a new `ScreenStateServerError` protocol (`statusCode: Int`) your own API error type can adopt, mirroring `ScreenStateDisplayableError`'s pattern. Detection-only for now -- the default Error placeholders don't yet show a distinct icon/title for it; that's a separate, already-planned follow-up (`ROADMAP.md`'s next Week 26 item) rather than a half-finished treatment shipped alongside this. Additive API; no source changes needed at existing call sites.
+
 ## [1.129.0]
 
 - Add a localized `ScreenStateDisplayableError` example to the Error Presentation DocC article and `ScreenStateDisplayableError`'s own doc comment, alongside the existing hardcoded-English one. Clarifies a non-obvious distinction: `displayMessage` is a computed property read fresh on every access, not a value captured once at `init` time the way the package's own built-in placeholder strings are (see the Localization article's "Dynamic Type across languages" section) — so it's free to resolve via `String(localized:)` without hitting that same gotcha. Completes the first of Week 26's ROADMAP.md items. Docs-only; no behavior changes.

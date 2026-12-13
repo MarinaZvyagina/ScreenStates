@@ -84,6 +84,27 @@ struct ScreenStateTests {
         #expect(!ScreenState<Int>.isConnectivityError(SampleError()))
     }
 
+    private struct SampleServerError: ScreenStateServerError {
+        let statusCode: Int
+    }
+
+    @Test("isServerError(_:) is true for a ScreenStateServerError with a 5xx status code")
+    func isServerErrorForQualifyingStatusCodes() {
+        #expect(ScreenState<Int>.isServerError(SampleServerError(statusCode: 500)))
+        #expect(ScreenState<Int>.isServerError(SampleServerError(statusCode: 503)))
+        #expect(ScreenState<Int>.isServerError(SampleServerError(statusCode: 599)))
+    }
+
+    @Test("isServerError(_:) is false for a non-5xx status code or a non-conforming error")
+    func isServerErrorForNonQualifyingErrors() {
+        #expect(!ScreenState<Int>.isServerError(SampleServerError(statusCode: 404)))
+        #expect(!ScreenState<Int>.isServerError(SampleServerError(statusCode: 200)))
+        #expect(!ScreenState<Int>.isServerError(SampleServerError(statusCode: 499)))
+        #expect(!ScreenState<Int>.isServerError(SampleServerError(statusCode: 600)))
+        #expect(!ScreenState<Int>.isServerError(SampleError()))
+        #expect(!ScreenState<Int>.isServerError(URLError(.notConnectedToInternet)))
+    }
+
     private struct SampleDisplayableError: ScreenStateDisplayableError {
         let displayMessage: String
     }

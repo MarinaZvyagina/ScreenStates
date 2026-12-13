@@ -81,6 +81,17 @@ extension ScreenState {
         return [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(urlError.code)
     }
 
+    /// `true` if `error` conforms to ``ScreenStateServerError`` with a
+    /// `statusCode` in the 500-599 range — a 5xx-style server failure,
+    /// distinct from ``isConnectivityError(_:)``'s transport-level check.
+    /// Every other error, including a `ScreenStateServerError` with a
+    /// non-5xx status code, falls back to the generic treatment. A fully
+    /// custom placeholder can use this for the same distinction.
+    public static func isServerError(_ error: Error) -> Bool {
+        guard let serverError = error as? ScreenStateServerError else { return false }
+        return (500...599).contains(serverError.statusCode)
+    }
+
     /// The message to show for `error`: its ``ScreenStateDisplayableError/displayMessage``
     /// when it conforms to that protocol, otherwise `localizedDescription`.
     /// The default Error placeholders use this instead of
