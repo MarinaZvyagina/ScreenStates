@@ -61,11 +61,18 @@ extension ScreenState {
     /// what's actually on screen.
     public var accessibilityAnnouncement: String? {
         switch self {
-        case .empty: .screenStatesNothingHere
-        case .loading: .screenStatesLoading
-        case .data: nil
+        case .empty: return .screenStatesNothingHere
+        case .loading: return .screenStatesLoading
+        case .data: return nil
         case .error(let error):
-            "\(Self.isConnectivityError(error) ? String.screenStatesConnectionIssue : String.screenStatesSomethingWentWrong). \(Self.displayMessage(for: error))"
+            let title = if Self.isConnectivityError(error) {
+                String.screenStatesConnectionIssue
+            } else if Self.isServerError(error) {
+                String.screenStatesServiceUnavailable
+            } else {
+                String.screenStatesSomethingWentWrong
+            }
+            return "\(title). \(Self.displayMessage(for: error))"
         }
     }
 

@@ -315,8 +315,20 @@ public struct ScreenStateDefaultErrorView: View {
         ScreenState<Never>.isConnectivityError(error)
     }
 
+    /// `true` for a ``ScreenStateServerError`` with a 5xx status code —
+    /// see ``ScreenState/isServerError(_:)``.
+    private var isServerError: Bool {
+        ScreenState<Never>.isServerError(error)
+    }
+
     private var titleText: String {
-        isConnectivityError ? .screenStatesConnectionIssue : .screenStatesSomethingWentWrong
+        if isConnectivityError {
+            .screenStatesConnectionIssue
+        } else if isServerError {
+            .screenStatesServiceUnavailable
+        } else {
+            .screenStatesSomethingWentWrong
+        }
     }
 
     /// `error`'s ``ScreenStateDisplayableError/displayMessage`` when it
@@ -327,7 +339,14 @@ public struct ScreenStateDefaultErrorView: View {
     }
 
     private func icon(size: CGFloat) -> some View {
-        Image(systemName: isConnectivityError ? "wifi.exclamationmark" : "exclamationmark.triangle.fill")
+        let systemImage = if isConnectivityError {
+            "wifi.exclamationmark"
+        } else if isServerError {
+            "server.rack"
+        } else {
+            "exclamationmark.triangle.fill"
+        }
+        return Image(systemName: systemImage)
             .font(.system(size: size))
             .foregroundStyle(fillStyle)
     }

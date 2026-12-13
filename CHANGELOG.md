@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.131.0]
+
+- Thread `ScreenState.isServerError(_:)`'s 5xx-style server-error treatment through both default Error placeholders, matching the existing connectivity-aware pattern: a `server.rack` icon (verified as a real SF Symbol before relying on it) and, SwiftUI only — UIKit's Error placeholder has no separate title slot — a new "Service Unavailable" title (localized across all 8 shipped languages) instead of "Something Went Wrong". `accessibilityAnnouncement` reflects the same three-way distinction (connectivity/server/generic), so VoiceOver matches what's on screen. Verified by rendering the new treatment via `ImageRenderer` before committing, not just by code review. Additive API; no source changes needed at existing call sites.
+
 ## [1.130.0]
 
 - Add `ScreenState.isServerError(_:)`, recognizing a 5xx-style server error distinct from `isConnectivityError(_:)`'s transport-level check. `URLError` has no HTTP status code of its own (a non-2xx response completes successfully at the `URLSession` level), so this checks a new `ScreenStateServerError` protocol (`statusCode: Int`) your own API error type can adopt, mirroring `ScreenStateDisplayableError`'s pattern. Detection-only for now -- the default Error placeholders don't yet show a distinct icon/title for it; that's a separate, already-planned follow-up (`ROADMAP.md`'s next Week 26 item) rather than a half-finished treatment shipped alongside this. Additive API; no source changes needed at existing call sites.

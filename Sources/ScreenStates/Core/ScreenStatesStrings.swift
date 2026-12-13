@@ -33,4 +33,10 @@ extension String {
     public static var screenStatesRetry: String {
         String(localized: "Retry", bundle: .module, comment: "Title of the button that retries loading after an error.")
     }
+
+    /// Default title shown when a screen's data failed to load because of
+    /// a 5xx-style server error — see ``ScreenState/isServerError(_:)``.
+    public static var screenStatesServiceUnavailable: String {
+        String(localized: "Service Unavailable", bundle: .module, comment: "Default title for a 5xx-style server error.")
+    }
 }

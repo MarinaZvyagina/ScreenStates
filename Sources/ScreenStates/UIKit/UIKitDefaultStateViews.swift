@@ -461,8 +461,15 @@ public final class ScreenStateDefaultErrorUIView: UIView {
         self.onRetry = onRetry
         self.secondaryAction = secondaryAction
         self.style = style
+        let systemName = if ScreenState<Never>.isConnectivityError(error) {
+            "wifi.exclamationmark"
+        } else if ScreenState<Never>.isServerError(error) {
+            "server.rack"
+        } else {
+            "exclamationmark.triangle.fill"
+        }
         symbol = UIImage(
-            systemName: ScreenState<Never>.isConnectivityError(error) ? "wifi.exclamationmark" : "exclamationmark.triangle.fill",
+            systemName: systemName,
             withConfiguration: UIImage.SymbolConfiguration(pointSize: ScreenStatesMetrics.iconSize(for: style), weight: .regular)
         )
         super.init(frame: .zero)
