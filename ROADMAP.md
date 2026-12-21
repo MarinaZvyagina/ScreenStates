@@ -242,6 +242,150 @@ Small, incremental improvements to ScreenStates, one item per day, planned in ba
 - [ ] Add regression snapshot tests for the new horizontal-compact layout, mirroring the existing compact-height test structure.
 - [ ] Extend README/DocC's "compact-height (landscape iPhone)" paragraph to also cover compact-width scenarios.
 
+## Week 31 — Privacy & compliance tooling
+
+- [ ] Add a `PrivacyInfo.xcprivacy` privacy manifest declaring ScreenStates' (lack of) required-reason API usage and data collection, matching Apple's SDK privacy manifest policy.
+- [ ] Add a CI check that fails if a new required-reason API (e.g. `UserDefaults`, file timestamps) is introduced without a matching `PrivacyInfo.xcprivacy` entry.
+- [ ] Add a "Privacy" section to README summarizing the manifest and the package's no-data-collection stance.
+- [ ] Add a DocC article documenting the privacy manifest for integrators rolling it into their own app's aggregate manifest.
+- [ ] Audit `PrintScreenAnalyticsTracker` to confirm it never logs anything that could be construed as user data, documenting the guarantee explicitly.
+
+## Week 32 — Swift 6 strict concurrency & language mode
+
+- [ ] Audit the package for Swift 6 language mode readiness; set `swiftLanguageMode` explicitly in `Package.swift` rather than relying on the toolchain default.
+- [ ] Add a CI job building with complete strict-concurrency checking as a dedicated matrix leg, separate from the default build.
+- [ ] Resolve any new warnings/errors the previous item surfaces, with a regression test for each `nonisolated(unsafe)` case touched.
+- [ ] Audit `ScreenAnalyticsService`'s tracker fan-out for correct actor isolation when a tracker is registered from a background context.
+- [ ] Add a DocC note documenting the package's concurrency/isolation guarantees — what's `@MainActor`, what's `Sendable`, what's safe to call from a background task.
+
+## Week 33 — Store persistence & offline-first
+
+- [ ] Add an opt-in `ScreenStateStore` initializer that restores its last successful `.data` value from a caller-supplied persistence hook on launch, instead of always starting at `.loading`.
+- [ ] Add a `ScreenStateStore.persist(using:)` hook called on every successful `load`/`refresh`, so an app can snapshot the latest good value for next launch.
+- [ ] Add a regression test covering the restore-then-refresh sequence — restored data shown immediately, then replaced/confirmed by a fresh load.
+- [ ] Add a Demo app screen demonstrating offline-first restore with a simple on-disk JSON cache.
+- [ ] Add a DocC "Offline-First Persistence" article documenting the pattern and its limits (a hook, not a built-in cache implementation).
+
+## Week 34 — Observability & signposts
+
+- [ ] Add `OSSignposter` begin/end intervals around `load`/`refresh`/`loadNextPage`, visible in Instruments' point-of-interest timeline.
+- [ ] Add a regression test confirming the signpost calls don't crash or misbehave when run on the package's oldest supported OS version.
+- [ ] Add a DocC "Instruments & Signposts" article showing how to find ScreenStates' intervals in a trace.
+- [ ] Document the intended division of labor between `ScreenAnalyticsEvent` tracking and the new signposts (product metrics vs. local performance debugging), auditing for confusing overlap.
+- [ ] Add a lightweight internal benchmark comparing load-to-render latency with and without the signposts enabled, confirming no measurable overhead.
+
+## Week 35 — Rate-limit & maintenance-mode error depth
+
+- [ ] Add a `ScreenStateRateLimitedError` protocol (mirroring `ScreenStateServerError`) recognizing a 429-style response, with its own icon/title treatment and a `retryAfter` hint.
+- [ ] Add a maintenance-mode treatment (503 + `Retry-After`) distinct from a generic server error, reusing the rate-limit protocol's `retryAfter` plumbing.
+- [ ] Thread both new categories through the SwiftUI and UIKit default Error placeholders, matching the existing connectivity/server-error pattern.
+- [ ] Add regression + snapshot tests for both new categories across both placeholder flavors.
+- [ ] Add an "Error Presentation" DocC article update covering rate-limit and maintenance-mode handling.
+
+## Week 36 — Testing framework modernization
+
+- [ ] Migrate the Core (non-UIKit/SwiftUI-dependent) test target from XCTest to Swift Testing, starting with the `ScreenState`/`ScreenStateStore` logic tests.
+- [ ] Migrate the Analytics test target to Swift Testing.
+- [ ] Audit which snapshot/XCUITest files must stay on XCTest (UIKit snapshot infra, `XCUIApplication`) and document that boundary explicitly rather than attempting a blanket migration.
+- [ ] Reduce the multi-language Dynamic Type test's manual loop (Week 24) to a single parameterized `@Test(arguments:)` case.
+- [ ] Add a CONTRIBUTING.md note on which test style to use for new tests going forward.
+
+## Week 37 — Combine interop (opt-in, zero-cost when unused)
+
+- [ ] Add an optional `ScreenStateStore.statePublisher` under `#if canImport(Combine)`, bridging `@Observable` state changes to a Combine publisher for apps not yet on `Observation`.
+- [ ] Add a regression test confirming the Combine bridge doesn't change the package's "dependency-free" framing — Combine is a system framework, not an external dependency — and document that distinction explicitly.
+- [ ] Add a Demo app code snippet (or screen, if warranted) showing the Combine bridge consumed by an `ObservableObject`-based legacy screen.
+- [ ] Add a DocC "Combine Interop" article documenting when to reach for the bridge vs. `@Observable` directly.
+- [ ] Audit tvOS/watchOS/visionOS to confirm Combine's availability floor doesn't regress the package's existing platform minimums.
+
+## Week 38 — Internationalization reach round 3
+
+- [ ] Add Korean and Brazilian Portuguese localizations to `Localizable.xcstrings`.
+- [ ] Add Italian and Turkish localizations.
+- [ ] Add Hindi and Vietnamese localizations, auditing whether either needs a non-Latin font fallback consideration documented.
+- [ ] Extend the multi-language Dynamic Type test (Week 24) to cover all newly added languages.
+- [ ] Add a "Localization" DocC article update listing the now 14 shipped languages and reconfirming the longest-string guarantee still holds.
+
+## Week 39 — Demo app depth round 3
+
+- [ ] Add a Demo tab demonstrating the offline-first persistence hook (Week 33) with a visible "Restored from cache" indicator.
+- [ ] Add a Demo app screen demonstrating the rate-limit/maintenance-mode error treatments (Week 35) via a toggle that simulates each status code.
+- [ ] Add an XCUITest covering the new rate-limit/maintenance-mode Demo screen end-to-end.
+- [ ] Confirm the existing Demo tabs actually run (not just build) under Mac Catalyst, fixing anything found.
+- [ ] Re-record the Demo app GIF/README screenshot again now that the tab count has grown past the current recording.
+
+## Week 40 — Release & supply-chain tooling
+
+- [ ] Add a CI job that drafts a GitHub Release's notes from the `CHANGELOG.md` section matching the pushed tag, instead of writing release notes by hand.
+- [ ] Add Sigstore/`cosign`-based signing of tagged release artifacts, documenting verification steps in `RELEASING.md`.
+- [ ] Add a `.github/FUNDING.yml`, or document explicitly why one is being skipped if declined.
+- [ ] Add a CI check confirming every annotated tag's message follows the `Highlights:`/breaking-change format established in Week 28.
+- [ ] Add a "Supply Chain" section to `RELEASING.md` documenting the signing step and how a consumer verifies a release.
+
+## Week 41 — Store composition for multi-source screens
+
+- [ ] Add a store that merges two `ScreenStateStore`s into one derived `ScreenState<(A, B)>`, for screens needing two independent data sources to both succeed before showing content.
+- [ ] Define its Empty/Loading/Error precedence rules explicitly (e.g. any source erroring wins over any source still loading) and document them.
+- [ ] Add regression tests covering every combination of the two sources' states.
+- [ ] Add a Demo app screen combining two stores (e.g. a profile + its settings) through the new composition helper.
+- [ ] Add a DocC "Composing Multiple Stores" article documenting the precedence rules and when to reach for this vs. a single combined endpoint.
+
+## Week 42 — Accessibility depth round 3
+
+- [ ] Audit the default placeholders under Voice Control, confirming interactive elements (Retry, secondary action) have stable, speakable names.
+- [ ] Audit the default placeholders under Assistive Access (iOS's simplified mode), fixing any icon/text scaling issue found.
+- [ ] Document an Accessibility Inspector-driven manual audit process in CONTRIBUTING.md for contributors, even where it can't be fully automated in CI.
+- [ ] Add a regression test confirming the Retry button's minimum hit-target size meets the 44×44pt guideline at every supported Dynamic Type size.
+- [ ] Add an "Accessibility" DocC article update covering Voice Control and Assistive Access findings.
+
+## Week 43 — Performance & footprint round 3
+
+- [ ] Audit `ScreenStateStore`'s `Task` lifecycle for a memory leak under rapid repeated `load`/`cancel` cycles via Instruments, fixing anything found.
+- [ ] Add a deterministic regression test for the multi-store composition helper's (Week 41) overhead versus manually observing both stores.
+- [ ] Add a CI job tracking the Demo app's cold-launch time against a budget, as a proxy for the package's startup cost in a real app.
+- [ ] Audit `ScreenAnalyticsService`'s event fan-out for an avoidable array copy per `track(_:)` call, fixing if found.
+- [ ] Add a "Performance" DocC article update covering the new memory-leak audit process and the Demo app launch-time budget.
+
+## Week 44 — Developer experience round 3
+
+- [ ] Add a Swift macro generating the `ScreenStateStore` boilerplate for a given load function, reducing call-site ceremony for the common case.
+- [ ] Add macro-expansion tests confirming the generated code matches what a hand-written store would produce.
+- [ ] Add a DocC article introducing the macro, explicitly framed as sugar over the existing manual pattern, not a replacement for understanding it.
+- [ ] Convert (or add) a Demo app screen to use the macro, as a real side-by-side comparison point.
+- [ ] Audit the macro's diagnostics for a clear, actionable error message when misapplied (e.g. to a non-async function).
+
+## Week 45 — Theming & visual depth round 3
+
+- [ ] Audit whether the light-mode gradient contrast gap (filed under "Open findings") has a dark-mode equivalent worth fixing proactively.
+- [ ] Add a Liquid Glass-aware material treatment for the default placeholders on OS versions that support it, falling back to the existing material elsewhere.
+- [ ] Add a regression test confirming the fallback path still renders correctly below the new material's availability floor.
+- [ ] Add a "Styling" DocC article update covering the new material treatment and its availability floor.
+- [ ] Add a Demo app screen (or extend Poe Dameron's) previewing the new material treatment live.
+
+## Week 46 — Community & docs round 3
+
+- [ ] Add a "Comparison with hand-rolled state enums" DocC article, framed around migration ergonomics, cross-linked from "Adopting Incrementally."
+- [ ] Add a glossary article defining Empty/Loading/Data/Error precisely, for contributors who find the terminology ambiguous at a glance.
+- [ ] Seed a few "good first issue"-labeled starter issues reflecting genuinely small, well-scoped gaps from this roadmap's open findings.
+- [ ] Add a `CITATION.cff` file, for academic or documentation contexts that want to cite the package formally.
+- [ ] Cross-reference the new macro (Week 44) and store-composition (Week 41) articles from README's API reference table.
+
+## Week 47 — Analytics depth round 2
+
+- [ ] Add a sampling-rate parameter to `ScreenAnalyticsService` so a high-volume app can downsample tracked events without writing its own throttling tracker.
+- [ ] Add a built-in `OSLogScreenAnalyticsTracker` using `os.Logger`, as a ready-made production-friendly alternative to `PrintScreenAnalyticsTracker`.
+- [ ] Add a regression test confirming the sampling-rate parameter is deterministic and testable (seedable), not flaky.
+- [ ] Add a DocC "Analytics" article update covering sampling and the new logger-based tracker.
+- [ ] Add Demo app wiring showing `OSLogScreenAnalyticsTracker` attached alongside the existing print tracker.
+
+## Week 48 — Platform & environment polish round 3
+
+- [ ] Audit the default placeholders under an iPadOS external-display/AirPlay-mirrored scene, confirming layout doesn't assume the device's own screen size.
+- [ ] Audit the default placeholders when a SwiftUI scene is resized live (iPadOS multitasking drag, macOS window resize), confirming no layout glitch during the transition itself.
+- [ ] Add regression snapshot tests at a few additional intermediate widths between the existing compact/regular breakpoints, to catch a gap between them.
+- [ ] Add a DocC note on the new intermediate-breakpoint guarantee.
+- [ ] Audit `ROADMAP.md` itself for any "round N" item whose numbering has drifted out of sync with reality, and open a fresh planning batch once this backlog is running low again.
+
 ## Open findings awaiting a decision
 
 Not a themed batch — standalone findings surfaced while implementing another item, each needing a call only the user can make before any code changes.
