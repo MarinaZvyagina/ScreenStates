@@ -518,6 +518,30 @@ struct ScreenStateStoreTests {
         #expect(store.state == .data([1, 2, 3, 4]))
     }
 
+    @Test("loadNextPage(_:) appends in place instead of copying the entire existing collection")
+    func loadNextPageAppendsInPlaceWithoutCopyingExistingData() async {
+        // A deterministic stand-in for a wall-clock benchmark: with ample
+        // reserved capacity already in place, an in-place append keeps the
+        // same underlying buffer, while a copy-on-write-forced copy (the
+        // regression this guards against -- `var combined = existing;
+        // combined.append(...)` while `self` still holds its own
+        // reference to `existing` for the whole duration) would allocate a
+        // new one every single call, which is effectively O(n^2) across
+        // many pages of a growing collection. `bufferAddress(of:)` is a
+        // dedicated top-level function rather than inlined here so its
+        // `.data` binding is released on return, instead of lingering
+        // alive across the `await` below the way a local `guard case`
+        // binding in this test function would under a debug build.
+        let store = storeWithLargeSeedCollection()
+
+        let bufferBefore = bufferAddress(of: store)
+        await store.loadNextPage { [1, 2, 3] }
+        let bufferAfter = bufferAddress(of: store)
+
+        #expect(bufferBefore == bufferAfter)
+        #expect(store.state == .data(Array(0..<10_000) + [1, 2, 3]))
+    }
+
     @Test("loadNextPage(_:) sets isLoadingNextPage while in flight, then clears it")
     func loadNextPageSetsIsLoadingNextPageWhileInFlight() async {
         let store = ScreenStateStore<[Int]>()
@@ -1060,6 +1084,43 @@ struct ScreenStateStoreTests {
         let store = ScreenStateStore<Int>.previewError("Offline")
         #expect((store.state.error as? ScreenStatePreviewError)?.errorDescription == "Offline")
     }
+}
+
+/// A store seeded with a large `.data([Int])` collection that already has
+/// slack reserved capacity, for tests confirming an append grows it in
+/// place. A dedicated *synchronous* function rather than building the
+/// seed array inline in an `async` test: a local var that's still
+/// lexically in scope is kept alive across every `await` in the
+/// enclosing function by Swift's async frame capture, regardless of its
+/// last syntactic use, which would otherwise hold its own extra
+/// reference to the same buffer throughout the very call being measured.
+/// Returning from an ordinary synchronous function doesn't have that
+/// problem -- `seed` is released on return, well before the caller
+/// `await`s anything.
+@MainActor
+private func storeWithLargeSeedCollection() -> ScreenStateStore<[Int]> {
+    var seed = [Int]()
+    seed.reserveCapacity(20_000)
+    seed.append(contentsOf: 0..<10_000)
+    let store = ScreenStateStore<[Int]>()
+    store.setData(seed)
+    return store
+}
+
+/// The address of `store.state`'s `.data` payload's backing buffer, for
+/// tests confirming an operation mutated it in place rather than copying
+/// it. A dedicated function rather than inlining `guard case .data(let
+/// value) = store.state` at the call site: that binding needs to be
+/// released before whatever's being measured runs, and a local `guard
+/// case` binding in the same `async` test function can otherwise linger
+/// alive across an `await` in a debug build, holding an extra reference
+/// that would force the very copy this is trying to detect.
+@MainActor
+private func bufferAddress(of store: ScreenStateStore<[Int]>) -> UInt {
+    guard case .data(let value) = store.state else {
+        fatalError("expected .data, got \(store.state)")
+    }
+    return value.withUnsafeBufferPointer { UInt(bitPattern: $0.baseAddress) }
 }
 
 /// Lets a test observe a `ScreenStateStore` in the middle of an in-flight

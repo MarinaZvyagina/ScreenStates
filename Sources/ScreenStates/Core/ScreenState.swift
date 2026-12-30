@@ -510,7 +510,7 @@ extension ScreenStateStore where Value: RangeReplaceableCollection {
     /// Requires `state` to already be `.data` — call `loadCollection(_:)`
     /// first for the initial page. Does nothing if `state` isn't `.data`.
     public func loadNextPage(_ operation: @escaping @Sendable () async throws -> Value) async {
-        guard case .data(let existing) = state else { return }
+        guard case .data = state else { return }
         let token = beginOperation()
         loadNextPageError = nil
         isLoadingNextPage = true
@@ -520,9 +520,7 @@ extension ScreenStateStore where Value: RangeReplaceableCollection {
             do {
                 let nextPage = try await operation()
                 guard !Task.isCancelled, self.isCurrent(token) else { return }
-                var combined = existing
-                combined.append(contentsOf: nextPage)
-                self.state = .data(combined)
+                self.state.appendNextPage(nextPage)
             } catch {
                 guard !Task.isCancelled, self.isCurrent(token) else { return }
                 self.loadNextPageError = error
@@ -530,6 +528,24 @@ extension ScreenStateStore where Value: RangeReplaceableCollection {
         }
         currentTask = task
         await task.value
+    }
+}
+
+extension ScreenState where Value: RangeReplaceableCollection {
+    /// Appends `page` to this state's `.data` payload in place, without
+    /// the copy-on-write copy `var combined = value; combined.append(...)`
+    /// would force while this enum itself still holds the only other
+    /// reference to `value`'s storage for the whole duration of the
+    /// append. Momentarily dropping that reference via `self = .empty`
+    /// first makes the local `value` binding its sole owner, so the
+    /// append below mutates in place instead of copying the entire
+    /// existing collection on every call. Does nothing if `self` isn't
+    /// `.data`.
+    fileprivate mutating func appendNextPage(_ page: Value) {
+        guard case .data(var value) = self else { return }
+        self = .empty
+        value.append(contentsOf: page)
+        self = .data(value)
     }
 }
 

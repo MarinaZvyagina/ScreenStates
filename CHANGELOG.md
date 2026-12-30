@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.136.0]
+
+- Fix `loadNextPage(_:)` copying the entire existing collection on every single page fetch, regardless of reserved capacity: `var combined = existing; combined.append(contentsOf:)` forced a copy-on-write copy because `self.state` itself still held its own reference to `existing` for the whole duration of the append. Momentarily dropping that reference (`self = .empty`, mutate the now-uniquely-referenced local binding, reassign) makes the append genuinely in place, confirmed via buffer-pointer identity -- and confirmed the fix still fires `@Observable`'s `state` exactly once per call, not twice, so `ScreenAnalyticsService.observeStateChanges(of:screen:)` and every other state observer are unaffected. New `loadNextPageAppendsInPlaceWithoutCopyingExistingData` regression test, checked against both the old (fails) and new (passes) implementation before committing. Completes another of Week 27's ROADMAP.md items. Behavior-preserving; no public API changes.
+
 ## [1.135.0]
 
 - Add `trackFanOutStaysLinearWithManyTrackers`, a deterministic regression test for `ScreenAnalyticsService.track(_:)`'s fan-out loop: registers 1,000 counting trackers, calls `track(_:)` 3 times, and asserts exactly `trackerCount * callCount` total invocations with every tracker seeing exactly `callCount` of them. Catches an accidental O(n²) fan-out (e.g. a future change that re-iterates `trackers` per tracker) without a flaky wall-clock `measure` benchmark. New `CountingTracker` test double alongside the existing `SpyTracker`. Completes another of Week 27's ROADMAP.md items. Test-only; no source changes.
