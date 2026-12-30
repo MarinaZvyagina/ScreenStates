@@ -274,6 +274,38 @@ jobs:
             exit 1
           fi
 
+  # Catches an accidental compile-time regression (a new, expensive type
+  # inference site, an accidental generic explosion, etc.) the same way
+  # the binary-size job above catches binary bloat: a clean `swift build`
+  # from scratch, timed, against a budget committed in
+  # .github/build-time-budget.json. A deliberate, reviewed slowdown bumps
+  # maxSeconds there as part of the same PR; this job never bumps it on
+  # its own. Wall-clock timing is inherently noisier than the other
+  # budget jobs' byte counts, so the budget carries deliberately generous
+  # headroom over a typical clean build rather than a tight one.
+  build-time:
+    name: Build time budget
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Build from scratch and check the time budget
+        run: |
+          set -euo pipefail
+          rm -rf .build
+          START=$(date +%s)
+          swift build
+          END=$(date +%s)
+          SECONDS_TAKEN=$((END - START))
+          BUDGET=$(jq '.maxSeconds' .github/build-time-budget.json)
+          echo "Clean build took ${SECONDS_TAKEN}s (budget: ${BUDGET}s)"
+          if [ "$SECONDS_TAKEN" -gt "$BUDGET" ]; then
+            echo "::error::Clean build took ${SECONDS_TAKEN}s, exceeding the ${BUDGET}s budget in .github/build-time-budget.json. If this slowdown is a deliberate, reviewed trade-off, bump maxSeconds there as part of this PR."
+            exit 1
+          fi
+
   # A canary for upcoming toolchain breakage: builds and tests against
   # whatever's the newest Xcode already installed on the runner image,
   # which is the beta once one ships ahead of the next GA release.

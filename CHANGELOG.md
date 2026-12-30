@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.137.0]
+
+- Add a "Build time budget" CI job: times a clean `swift build` from scratch and fails if it exceeds the budget committed in the new `.github/build-time-budget.json` (300 seconds; measured 44-67s locally across a few clean runs, leaving generous headroom for runner-to-runner variance). Mirrors the `binary-size` job's pattern. Documented in `CONTRIBUTING.md` alongside the binary-size and DocC-archive-size budgets. Completes another of Week 27's ROADMAP.md items. CI/docs-only; no source changes.
+
 ## [1.136.0]
 
 - Fix `loadNextPage(_:)` copying the entire existing collection on every single page fetch, regardless of reserved capacity: `var combined = existing; combined.append(contentsOf:)` forced a copy-on-write copy because `self.state` itself still held its own reference to `existing` for the whole duration of the append. Momentarily dropping that reference (`self = .empty`, mutate the now-uniquely-referenced local binding, reassign) makes the append genuinely in place, confirmed via buffer-pointer identity -- and confirmed the fix still fires `@Observable`'s `state` exactly once per call, not twice, so `ScreenAnalyticsService.observeStateChanges(of:screen:)` and every other state observer are unaffected. New `loadNextPageAppendsInPlaceWithoutCopyingExistingData` regression test, checked against both the old (fails) and new (passes) implementation before committing. Completes another of Week 27's ROADMAP.md items. Behavior-preserving; no public API changes.
