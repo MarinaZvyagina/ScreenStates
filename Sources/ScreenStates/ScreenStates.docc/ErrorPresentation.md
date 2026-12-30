@@ -1,10 +1,10 @@
 # Error Presentation
 
-Everything the default Error placeholders do beyond showing a generic icon and message: telling a connectivity problem apart from everything else, an optional second action alongside Retry, and a user-facing message distinct from `localizedDescription`.
+Everything the default Error placeholders do beyond showing a generic icon and message: telling a connectivity problem or a server failure apart from everything else, an optional second action alongside Retry, and a user-facing message distinct from `localizedDescription`.
 
 ## Overview
 
-`.error` is the one state whose presentation can't be fully generic — a timed-out request, a missing article, and a malformed response all deserve different words, and sometimes a different action, even though they're all just an `Error` to ``ScreenStateStore``. This article rounds up the three pieces ``ScreenStateDefaultErrorView``/``ScreenStateDefaultErrorUIView`` use to narrow that gap without you writing a fully custom placeholder.
+`.error` is the one state whose presentation can't be fully generic — a timed-out request, a missing article, and a malformed response all deserve different words, and sometimes a different action, even though they're all just an `Error` to ``ScreenStateStore``. This article rounds up the four pieces ``ScreenStateDefaultErrorView``/``ScreenStateDefaultErrorUIView`` use to narrow that gap without you writing a fully custom placeholder.
 
 ## The offline-aware variant
 
@@ -17,6 +17,20 @@ if ScreenState<Never>.isConnectivityError(error) {
 ```
 
 Every other error, including other `URLError` codes, falls back to the generic treatment.
+
+## The server-error variant
+
+``ScreenState/isServerError(_:)`` is `true` for an error conforming to ``ScreenStateServerError`` with a `statusCode` in the 500-599 range — a 5xx-style server failure, distinct from ``isConnectivityError(_:)``'s transport-level check. `URLError` has no HTTP status code of its own (a non-2xx response completes successfully at the `URLSession` level; only your own API layer sees the status code), so adopt the protocol on your own error type to surface it:
+
+```swift
+struct APIError: ScreenStateServerError {
+    let statusCode: Int
+}
+
+store.setError(APIError(statusCode: 503))
+```
+
+When it's `true`, the SwiftUI default Error placeholder swaps its icon for `server.rack` and its title for "Service Unavailable" instead of "Something Went Wrong" — the UIKit placeholder has no separate title slot to begin with, so only its icon changes. ``ScreenState/accessibilityAnnouncement`` reflects the same three-way distinction (connectivity/server/generic), so VoiceOver matches what's on screen either way. A fully custom placeholder can make the same distinction with the same check. Every other error, including a `ScreenStateServerError` with a non-5xx status code, falls back to the generic treatment.
 
 ## The secondary action slot
 
@@ -71,6 +85,7 @@ Put these strings in your app's own String Catalog like any other user-facing te
 
 - ``ScreenState``
 - ``ScreenStateDisplayableError``
+- ``ScreenStateServerError``
 - ``ScreenStateDefaultErrorView``
 - ``ScreenStateDefaultErrorUIView``
 - <doc:Accessibility>

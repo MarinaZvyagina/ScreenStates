@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.133.0]
+
+- Add a "The server-error variant" section to the Error Presentation DocC article documenting `ScreenState.isServerError(_:)`/`ScreenStateServerError`, the SwiftUI-only "Service Unavailable" title change (UIKit's Error placeholder has no separate title slot), the shared `server.rack` icon, and the three-way `accessibilityAnnouncement` distinction. Cross-referenced `ScreenStateServerError` from the article's "See Also" list and updated the overview paragraph's "three pieces" count to four. Completes the last of Week 26's ROADMAP.md items. Docs-only; no source changes.
+
 ## [1.132.0]
 
 - Add regression + snapshot tests for the server-error treatment across both placeholder flavors, mirroring the existing connectivity-error coverage exactly: a colorful-icon snapshot test at both standard and largest Dynamic Type sizes for each of `ScreenStateDefaultErrorView`/`ScreenStateDefaultErrorUIView`, plus a Core-level regression test confirming `accessibilityAnnouncement` uses the new "Service Unavailable" title for a `ScreenStateServerError`. Completes another of Week 26's ROADMAP.md items. Test-only; no source changes.
