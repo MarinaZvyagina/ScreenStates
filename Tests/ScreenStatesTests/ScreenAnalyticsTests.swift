@@ -162,6 +162,29 @@ struct ScreenAnalyticsServiceTests {
         #expect(spy.events == [.screenNextPageFailed(screen: "Articles", errorDescription: "offline")])
     }
 
+    @Test("track(_:) forwards to every tracker exactly once per call, even with many trackers registered")
+    func trackFanOutStaysLinearWithManyTrackers() {
+        // A deterministic stand-in for a wall-clock `measure` benchmark,
+        // which would be flaky across machines/CI load: with `trackerCount`
+        // trackers and `callCount` track(_:) calls, the fan-out loop should
+        // produce exactly trackerCount * callCount total invocations, each
+        // tracker seeing exactly callCount of them. An accidental O(n^2)
+        // (e.g. a future change that re-iterates `trackers` per tracker, or
+        // duplicates the fan-out) would show up as a wrong total here, no
+        // timing required.
+        let trackerCount = 1_000
+        let callCount = 3
+        let counters = (0..<trackerCount).map { _ in CountingTracker() }
+        let service = ScreenAnalyticsService(trackers: counters)
+
+        for _ in 0..<callCount {
+            service.track(.screenOpened(screen: "Articles"))
+        }
+
+        #expect(counters.allSatisfy { $0.count == callCount })
+        #expect(counters.reduce(0) { $0 + $1.count } == trackerCount * callCount)
+    }
+
     @Test("observeStateChanges(of:screen:) tracks each ScreenState transition")
     func observeStateChangesTracksTransitions() async {
         let store = ScreenStateStore<Int>(.empty)
@@ -305,5 +328,18 @@ private final class SpyTracker: ScreenAnalyticsTracker {
         guard events.count < count else { return }
         target = count
         await withCheckedContinuation { continuation = $0 }
+    }
+}
+
+/// A minimal ``ScreenAnalyticsTracker`` test double that only counts
+/// invocations, for tests that care about *how many times* `track(_:)` ran
+/// rather than which events it saw — cheaper to allocate many of than
+/// ``SpyTracker``, which also grows an `events` array per call.
+@MainActor
+private final class CountingTracker: ScreenAnalyticsTracker {
+    private(set) var count = 0
+
+    func track(_ event: ScreenAnalyticsEvent) {
+        count += 1
     }
 }

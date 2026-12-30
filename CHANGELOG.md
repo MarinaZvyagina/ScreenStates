@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.135.0]
+
+- Add `trackFanOutStaysLinearWithManyTrackers`, a deterministic regression test for `ScreenAnalyticsService.track(_:)`'s fan-out loop: registers 1,000 counting trackers, calls `track(_:)` 3 times, and asserts exactly `trackerCount * callCount` total invocations with every tracker seeing exactly `callCount` of them. Catches an accidental O(n²) fan-out (e.g. a future change that re-iterates `trackers` per tracker) without a flaky wall-clock `measure` benchmark. New `CountingTracker` test double alongside the existing `SpyTracker`. Completes another of Week 27's ROADMAP.md items. Test-only; no source changes.
+
 ## [1.134.0]
 
 - Add a "Check DocC archive size budget" CI step to the `docs` job: sums every file's exact byte size inside the `.doccarchive` `xcodebuild docbuild` already produces for that job, failing if it exceeds the budget committed in the new `.github/docc-archive-size-budget.json` (65,000,000 bytes; measured ~48-52MB locally across a few runs, leaving real headroom). Mirrors the existing `binary-size` job's pattern exactly — a deliberate, reviewed growth bumps `maxBytes` as part of the same PR, the job never bumps it on its own. Runs on every push and PR, not just main, unlike the docs-regeneration step it sits next to in the same job. Documented in `CONTRIBUTING.md` alongside the binary-size budget's own paragraph. Completes the first of Week 27's ROADMAP.md items. CI/docs-only; no source changes.
