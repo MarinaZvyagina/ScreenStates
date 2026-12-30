@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.138.0]
+
+- Add "The DocC archive size budget" and "The build-time budget" sections to the Performance DocC article, and update its overview from "three ways" to "five ways" (now three CI-enforced budgets, not one). Updated README's Performance article summary to match. Completes the last of Week 27's ROADMAP.md items. Docs-only; no source changes.
+
 ## [1.137.0]
 
 - Add a "Build time budget" CI job: times a clean `swift build` from scratch and fails if it exceeds the budget committed in the new `.github/build-time-budget.json` (300 seconds; measured 44-67s locally across a few clean runs, leaving generous headroom for runner-to-runner variance). Mirrors the `binary-size` job's pattern. Documented in `CONTRIBUTING.md` alongside the binary-size and DocC-archive-size budgets. Completes another of Week 27's ROADMAP.md items. CI/docs-only; no source changes.
