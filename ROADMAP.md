@@ -212,7 +212,7 @@ Small, incremental improvements to ScreenStates, one item per day, planned in ba
 
 ## Week 27 — Performance & footprint round 2
 
-- [ ] Add a CI job tracking the DocC archive's output size against a budget, alongside the existing compiled-binary-size budget.
+- [x] Add a CI job tracking the DocC archive's output size against a budget, alongside the existing compiled-binary-size budget.
 - [ ] Add a deterministic (not wall-clock) benchmark test for `ScreenAnalyticsService.track(_:)`'s fan-out loop with many registered trackers.
 - [ ] Add a deterministic regression test confirming `loadNextPage(_:)`'s page-append isn't accidentally O(n²) for a large existing collection.
 - [ ] Add a CI job tracking `swift build` wall-clock time against a budget, to catch an accidental compile-time regression.

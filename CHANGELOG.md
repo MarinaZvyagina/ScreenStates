@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.134.0]
+
+- Add a "Check DocC archive size budget" CI step to the `docs` job: sums every file's exact byte size inside the `.doccarchive` `xcodebuild docbuild` already produces for that job, failing if it exceeds the budget committed in the new `.github/docc-archive-size-budget.json` (65,000,000 bytes; measured ~48-52MB locally across a few runs, leaving real headroom). Mirrors the existing `binary-size` job's pattern exactly — a deliberate, reviewed growth bumps `maxBytes` as part of the same PR, the job never bumps it on its own. Runs on every push and PR, not just main, unlike the docs-regeneration step it sits next to in the same job. Documented in `CONTRIBUTING.md` alongside the binary-size budget's own paragraph. Completes the first of Week 27's ROADMAP.md items. CI/docs-only; no source changes.
+
 ## [1.133.0]
 
 - Add a "The server-error variant" section to the Error Presentation DocC article documenting `ScreenState.isServerError(_:)`/`ScreenStateServerError`, the SwiftUI-only "Service Unavailable" title change (UIKit's Error placeholder has no separate title slot), the shared `server.rack` icon, and the three-way `accessibilityAnnouncement` distinction. Cross-referenced `ScreenStateServerError` from the article's "See Also" list and updated the overview paragraph's "three pieces" count to four. Completes the last of Week 26's ROADMAP.md items. Docs-only; no source changes.

@@ -131,6 +131,25 @@ jobs:
             -derivedDataPath DerivedData \
             OTHER_DOCC_FLAGS="--warnings-as-errors"
 
+      # A proxy for doc-comment/article bloat, mirroring the binary-size
+      # budget job below: sums every file's exact byte size inside the
+      # .doccarchive just built above and fails if the total exceeds the
+      # committed budget. A deliberate, reviewed growth (a new article, a
+      # new platform's symbols) bumps maxBytes in
+      # .github/docc-archive-size-budget.json as part of the same PR; this
+      # job never bumps it on its own.
+      - name: Check DocC archive size budget
+        run: |
+          set -euo pipefail
+          ARCHIVE=$(find DerivedData -name 'ScreenStates.doccarchive' -print -quit)
+          SIZE=$(find "$ARCHIVE" -type f -exec stat -f%z {} \; | awk '{sum += $1} END {print sum}')
+          BUDGET=$(jq '.maxBytes' .github/docc-archive-size-budget.json)
+          echo "DocC archive size: $SIZE bytes (budget: $BUDGET bytes)"
+          if [ "$SIZE" -gt "$BUDGET" ]; then
+            echo "::error::DocC archive size $SIZE bytes exceeds the $BUDGET byte budget in .github/docc-archive-size-budget.json. If this growth is a deliberate, reviewed trade-off, bump maxBytes there as part of this PR."
+            exit 1
+          fi
+
       # Regenerates the static site published at
       # https://marinazvyagina.github.io/ScreenStates/ from the archive
       # just built above and commits it back with [skip ci] -- replaces
