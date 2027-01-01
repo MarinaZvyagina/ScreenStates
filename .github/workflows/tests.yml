@@ -445,6 +445,39 @@ jobs:
           echo "Comparing against $LATEST_TAG"
           swift package diagnose-api-breaking-changes "$LATEST_TAG"
 
+  # A non-blocking warning for the gap RELEASING.md describes as normal
+  # ("most CHANGELOG.md versions never get their own tag") drifting too
+  # far -- directly motivated by the 91-version gap between v1.4.0 and
+  # v1.95.0 going unnoticed for months. Counts CHANGELOG.md's `## [x.y.z]`
+  # entries above the one matching the latest tag (newest-first, so
+  # that's every entry added since); warns, doesn't fail, since an
+  # accumulating gap is a judgment call about when to cut a release, not
+  # a defect to block a PR over.
+  changelog-tag-gap:
+    name: Warn if CHANGELOG.md has drifted far past the latest tag
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Count untagged CHANGELOG.md entries since the latest tag
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(git describe --tags --abbrev=0)
+          TAG_VERSION=${LATEST_TAG#v}
+          UNTAGGED_COUNT=$(awk -v tag="## [$TAG_VERSION]" '
+            $0 == tag { exit }
+            /^## \[/ { count++ }
+            END { print count + 0 }
+          ' CHANGELOG.md)
+          echo "Untagged CHANGELOG.md entries since $LATEST_TAG: $UNTAGGED_COUNT"
+          if [ "$UNTAGGED_COUNT" -gt 15 ]; then
+            echo "::warning::$UNTAGGED_COUNT CHANGELOG.md entries have accumulated since the last tag ($LATEST_TAG), past the 15-entry threshold. Consider cutting a new release -- see RELEASING.md."
+          fi
+
   # A lightweight, human-readable companion to the full breaking-changes
   # gate above: summarizes exactly which public/open declarations were
   # added, removed, or changed versus the PR's base branch, and posts it

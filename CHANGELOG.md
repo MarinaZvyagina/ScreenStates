@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.139.0]
+
+- Add a "Warn if CHANGELOG.md has drifted far past the latest tag" CI job: counts `## [x.y.z]` entries above the one matching `git describe --tags --abbrev=0` and posts a `::warning::` annotation (non-blocking, doesn't fail the build) if there are more than 15. Directly motivated by the 91-version gap between `v1.4.0` and `v1.95.0` going unnoticed for months. Verified the exact counting logic locally against the real repo state first — currently 43 untagged entries since `v1.95.0`, confirming the job would actually fire a warning today, not just pass vacuously. Completes the first of Week 28's ROADMAP.md items. CI-only; no source changes.
+
 ## [1.138.0]
 
 - Add "The DocC archive size budget" and "The build-time budget" sections to the Performance DocC article, and update its overview from "three ways" to "five ways" (now three CI-enforced budgets, not one). Updated README's Performance article summary to match. Completes the last of Week 27's ROADMAP.md items. Docs-only; no source changes.
