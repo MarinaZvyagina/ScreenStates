@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) (`major.minor.patch`).
 
+## [1.140.0]
+
+- Add a new `tag-message.yml` workflow, triggered on `v*` tag pushes (separate from `tests.yml`, so it doesn't also fire every other job on a tag push): fails if the pushed tag's annotated message is missing a `Highlights:` section or an explicit breaking-change statement, per the format `RELEASING.md` already documents. Only checks the tag that triggered the run, not every historical tag — several predate this format (`v1.0.0` has no breaking-change statement since there was nothing yet to break; `v1.0.1` has no literal `Highlights:` line). Verified both the pass case (against the real `v1.95.0` message) and the fail case (against a deliberately malformed message) locally before committing. Cross-referenced from `RELEASING.md`'s tagging steps. Completes another of Week 28's ROADMAP.md items. CI-only; no source changes.
+
 ## [1.139.0]
 
 - Add a "Warn if CHANGELOG.md has drifted far past the latest tag" CI job: counts `## [x.y.z]` entries above the one matching `git describe --tags --abbrev=0` and posts a `::warning::` annotation (non-blocking, doesn't fail the build) if there are more than 15. Directly motivated by the 91-version gap between `v1.4.0` and `v1.95.0` going unnoticed for months. Verified the exact counting logic locally against the real repo state first — currently 43 untagged entries since `v1.95.0`, confirming the job would actually fire a warning today, not just pass vacuously. Completes the first of Week 28's ROADMAP.md items. CI-only; no source changes.

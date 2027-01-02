@@ -1,0 +1,46 @@
+name: Tag message format
+
+# A separate workflow, not a job added to tests.yml's existing `on: push:
+# branches: [main]` trigger -- adding a `tags:` pattern there would make
+# every other job in that workflow (the full test suite, the binary-size
+# budget, etc.) also re-run on every tag push, which is unrelated to what
+# this check verifies.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  check-tag-message:
+    name: Verify the pushed tag's message has Highlights and a breaking-change statement
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Only checks the tag that triggered this run, per RELEASING.md's
+      # format -- never re-validates older tags, several of which predate
+      # this format (v1.0.0 has no breaking-change statement at all, since
+      # there was nothing yet to break; v1.0.1 has no literal "Highlights:"
+      # line). CI can't undo an already-pushed tag, but a red check here is
+      # still a useful signal to delete and re-push it with a corrected
+      # message.
+      - name: Verify the tag's message format
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF#refs/tags/}"
+          MESSAGE=$(git tag -l --format='%(contents)' "$TAG")
+          echo "$MESSAGE"
+
+          if ! echo "$MESSAGE" | grep -q '^Highlights:'; then
+            echo "::error::Tag $TAG's message has no 'Highlights:' section. See RELEASING.md for the expected format."
+            exit 1
+          fi
+
+          if ! echo "$MESSAGE" | grep -qiE 'no breaking changes|breaking change'; then
+            echo "::error::Tag $TAG's message has no explicit breaking-change statement (e.g. \"No breaking changes; drop-in upgrade from X\"). See RELEASING.md."
+            exit 1
+          fi

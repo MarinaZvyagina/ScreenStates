@@ -26,6 +26,6 @@ Periodically, at a point worth marking (not necessarily every `CHANGELOG.md` bum
    ```
 
    Match the style already in the tag history (`git tag -n99` to see prior messages) — a one-line summary, a `Highlights:` list pulled from the relevant `CHANGELOG.md` entries since the last tag, and a closing note on whether it's a breaking change.
-3. Push the tag: `git push origin vX.Y.Z`.
+3. Push the tag: `git push origin vX.Y.Z`. CI (`.github/workflows/tag-message.yml`) checks the pushed tag's message for exactly those two pieces — a `Highlights:` section and an explicit breaking-change statement — and fails (red, not blocking the push itself, since the tag already exists by then) if either is missing, as a reminder to delete and re-push a corrected tag.
 
 That's the whole process — the Swift Package Index polls tags automatically, and there's no separate GitHub Release to publish (none of the existing tags have one; a tag alone is sufficient for SPI and for `Package.swift` version pins).

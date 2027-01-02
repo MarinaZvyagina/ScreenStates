@@ -221,7 +221,7 @@ Small, incremental improvements to ScreenStates, one item per day, planned in ba
 ## Week 28 — Release-cadence tooling
 
 - [x] Add a script + CI job (non-blocking initially) warning if more than 15 un-tagged `CHANGELOG.md` entries have accumulated since the last git tag — directly motivated by the 91-version gap between `v1.4.0` and `v1.95.0` going unnoticed for months.
-- [ ] Add a CI check verifying the newest git tag's annotated message includes a `Highlights:` section and an explicit breaking-change statement.
+- [x] Add a CI check verifying the newest git tag's annotated message includes a `Highlights:` section and an explicit breaking-change statement.
 - [ ] Add a "when to tag" cadence guideline to `RELEASING.md`, informed by the previous item's threshold.
 - [ ] Audit README's SPM installation instructions for exact-version vs. up-to-next-major guidance, filling any gap found.
 - [ ] Cross-reference `RELEASING.md`'s new cadence guideline from `CONTRIBUTING.md`.
